@@ -1,4 +1,5 @@
 (() => {
+'use strict' // without it a function inside a block replaces the one of the same name outside
 const T = window.T, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e }
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k
