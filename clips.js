@@ -28,7 +28,7 @@ function clip(name, { length, poster, things, camera, mouse, clicks, seen, says 
   all.push(c)
 }
 
-// A small WinEx window: rows of the sidebar [symbol, name], what the folder is called, its files
+// A small Shelver window: rows of the sidebar [symbol, name], what the folder is called, its files
 function pane(x, y, w, h, rows, name, own) {
   const win = put(kids(`<div class="f-abs f-body"><div class="f-tabs"><span class="f-tab"><b>${name}</b></span></div><div class="c-cells"></div></div><div class="f-abs f-side"><div class="f-lights"><i></i><i></i><i></i></div></div>`, 'f-abs f-win c-win'), x, y, w, h)
   const side = win.querySelector('.f-side'), body = win.querySelector('.c-cells')
@@ -59,7 +59,7 @@ function pane(x, y, w, h, rows, name, own) {
   })
 }
 
-/* ---------- The Dock: a click on Finder, and WinEx comes out ---------- */
+/* ---------- The Dock: a click on Finder, and Shelver comes out ---------- */
 {
   const FINDER = [152, 356], GAP = 56, HIT = 1.6
   const dock = put(kids('', 'f-abs c-dock'), 112, 320, 416, 72)
@@ -361,6 +361,45 @@ const keys = words => { const n = kids(words.map(w => `<kbd>${w}</kbd>`).join(''
       const spin = at(t, HIT + .4, HIT + 1.1); css(bare, { transform: `rotateY(${(spin * 180).toFixed(1)}deg)`, opacity: spin < .5 ? '1' : '0' }); css(cover, { transform: `rotateY(${(spin * 180 - 180).toFixed(1)}deg) scale(${(1 + Math.sin(Math.PI * spin) * .12).toFixed(3)})`, opacity: spin < .5 ? '0' : '1' })
       ;[title, artist, title].forEach((w, i) => { const from = HIT + .8 + i * .35, n = Math.round(at(t, from, from + .6, line) * w.length); text(fields[i], n ? w.slice(0, n) : i ? '—' : S.was); show(fields[i], 'new', n > 0) })
       show(ask, 'on', t > HIT - .05 && t < HIT + .15)
+    } })
+}
+
+/* ---------- Setting up: into Applications, past macOS's refusal, through the assistant ---------- */
+{
+  const zip = kids(icon('zip', '#f0a51c') + '<span>Shelver.zip</span>', 'f-abs c-thing'), apps = kids(icon('folder', '#45a5ff') + `<span>${L.apps}</span>`, 'f-abs c-thing'), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), OPEN = 1.2, TAKE = 2.5, DROP = 3.6
+  clip('install', { length: 5.6, poster: 3.1, things: [zip, apps, logo], clicks: [OPEN - .22, OPEN, TAKE], seen: [.2, 4.8],
+    camera: [[0, [230, 200, 470, 10, -5]], [1.2, [220, 200, 430, 5, -3], line], [2.4, [320, 200, 620, 0, 0]], [3.6, [340, 200, 590, -4, 2], line], [5.6, [400, 200, 510, -8, 3], line]],
+    mouse: [[.2, [330, 360]], [.85, [172, 205]], [2.6, [172, 205]], [DROP - .1, [482, 205]], [DROP + .15, [482, 205]], [4.8, [400, 350]]],
+    draw(t, mx, my) {
+      const o = at(t, OPEN + .1, OPEN + .65, back), d = at(t, DROP, DROP + .35), held = t > TAKE && t < DROP
+      move(zip, 170, 205, 1 + Math.sin(Math.PI * at(t, OPEN, OPEN + .3, line)) * .12, 0, 1 - at(t, OPEN + .15, OPEN + .4)); move(apps, 480, 205, 1 + Math.sin(Math.PI * at(t, DROP + .15, DROP + .55, line)) * .14)
+      show(apps, 'over', held && mx > 420); move(logo, t < TAKE ? 170 : held ? mx - 2 : 480, t < TAKE ? 195 : held ? my - 10 : 195, lerp(.4, 1.5, o) * (1 - d * .75), held ? -5 : 0, clamp(o * 1.5) * (1 - at(t, DROP + .2, DROP + .35)))
+    } })
+}
+{
+  const CROSS = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>', TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', TRY = 1, HIT = 3.7
+  const card = put(kids(`<b>${L.privacy}</b><p><img src="${app}" alt=""><span>Shelver</span><em>${L.anyway}</em></p>`, 'f-abs c-board c-allow'), 80, 110, 480, 180), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), no = kids(CROSS, 'f-abs c-ok c-no'), yes = kids(TICK, 'f-abs c-ok')
+  clip('allow', { length: 6.6, poster: 3.4, things: [card, logo, no, yes], clicks: [TRY - .22, TRY, HIT], seen: [.2, 4.5],
+    camera: [[0, [320, 200, 440, 9, -5]], [1.8, [320, 200, 400, 4, -2], line], [2.7, [320, 200, 580, 0, 0]], [3.9, [350, 205, 520, -5, 2], line], [4.8, [320, 200, 440, 0, 0]], [6.6, [320, 200, 410, 4, -2], line]],
+    mouse: [[.2, [450, 330]], [.75, [325, 210]], [1.8, [325, 210]], [3.4, [436, 225]], [3.9, [436, 225]], [4.5, [500, 330]]],
+    draw(t) {
+      const shake = t > TRY + .2 && t < TRY + .75 ? Math.sin((t - TRY) * 46) * 9 * (1 - at(t, TRY + .2, TRY + .75, line)) : 0, page = at(t, 2.1, 2.6, back) * (1 - at(t, HIT + .25, HIT + .6)), away = at(t, 1.95, 2.3), again = at(t, HIT + .45, HIT + 1, back)
+      move(logo, 320 + shake, 200, t < 3 ? 1.7 * (1 - away * .5) : lerp(.6, 1.7, again), 0, t < 3 ? 1 - away : clamp(again * 1.5))
+      const n = at(t, TRY + .2, TRY + .5, back); move(no, 374 + shake, 252, Math.max(0, n), 0, clamp(n) * (1 - away)); const y = at(t, HIT + .85, HIT + 1.25, back); move(yes, 374, 252, Math.max(0, y), 0, clamp(y))
+      move(card, 0, (1 - page) * 30, lerp(.85, 1, page), 0, clamp(page)); show(card, 'on', t > HIT - .05 && t < HIT + .3)
+    } })
+}
+{
+  const PIC = ['', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z', 'M3 7h18v10H3zM7 10.5h.1M10.5 10.5h.1M14 10.5h.1M17.5 10.5h.1M8 14h8', 'M4 8V5h3M10 5h4M17 5h3v3M20 11v2M20 16v3h-3M14 19h-4M7 19H4v-3M4 13v-2', 'M5 12.5l4.5 4.5L19 7.5'], TINT = ['', '#1fa350', '#8a5cf6', '#1493a8', '#1fa350'], HITS = [1.4, 2.5, 3.6, 4.7]
+  const b = put(kids(`<u></u><em>${L.next}</em>`, 'f-abs c-board c-setup'), 110, 50, 420, 300), dots = b.querySelector('u'), button = b.querySelector('em'); dots.innerHTML = '<s></s>'.repeat(5)
+  const pages = L.pages.map((name, i) => { const n = kids((i ? `<div style="background:${TINT[i]}"><svg viewBox="0 0 24 24"><path d="${PIC[i]}"/></svg></div>` : `<img src="${app}" alt="">`) + `<b>${name}</b>`, 'f-abs c-page'); b.append(n); return n })
+  clip('setup', { length: 7.2, poster: 5.8, things: [b], clicks: HITS, seen: [.3, 5.6],
+    camera: [[0, [320, 200, 560, 10, -5]], [1.4, [320, 200, 520, 5, -3], line], [4.7, [330, 200, 500, -5, 2], line], [7.2, [320, 200, 530, 4, -2]]],
+    mouse: [[.3, [560, 380]], [1.1, [322, 312]], [4.9, [322, 312]], [5.6, [520, 380]]],
+    draw(t) {
+      const p = HITS.reduce((k, h) => k + at(t, h + .05, h + .45), 0), now = Math.round(p)
+      pages.forEach((n, i) => { const d = i - p; move(n, d * 260, 0, 1 - Math.min(.25, Math.abs(d) * .25), 0, clamp(1 - Math.abs(d) * 1.4)) }); [...dots.children].forEach((n, i) => show(n, 'on', i <= now))
+      css(button, { opacity: (1 - at(t, 4.8, 5.1)).toFixed(2) }); show(button, 'on', HITS.some(h => t > h - .05 && t < h + .15))
     } })
 }
 

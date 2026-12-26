@@ -22,7 +22,7 @@ return { out, back, line, at, track, css, move, text, kids, SYM, sym, between, M
 }
 window.filmKit.button = playing => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 4.5l11 7.5-11 7.5z'}"/></svg>`
 
-// The film on the first screen: WinEx shown in seven scenes, by a camera, a mouse and a window drawn here.
+// The film on the first screen: Shelver shown in seven scenes, by a camera, a mouse and a window drawn here.
 // Everything is a function of the time (render), so any moment can be looked at: document.querySelector('.film').seek(9.5)
 window.makeFilm = ({ T, icon, covers, files, el, clamp, lerp, ease, still }) => {
 const L = T.film

@@ -89,34 +89,55 @@ function roll(now) { if (running) { film.tick(now); requestAnimationFrame(roll) 
 vis(stage, on => { if (on && !running) requestAnimationFrame(roll); running = on })
 
 /* ---------- The clips under it ---------- */
-window.makeClips({ T, icon, covers: COVERS, files: F, el, clamp, lerp, ease, still, app: $('.brand img').src })
+window.makeClips({ T, icon, covers: COVERS, files: F, el, clamp, lerp, ease, still, app: $('link[rel=icon]').href })
 
-/* ---------- Download: files dive into the folder ---------- */
-const BACK = '<svg viewBox="0 0 596 480"><path d="M18 440V50Q18 12 56 12h150q24 0 38 20l28 34h268q38 0 38 38v336z" fill="#e29614"/></svg>'
-const FRONT = '<svg class="front" viewBox="0 0 596 480"><rect y="102" width="596" height="368" rx="38" fill="#ffce46"/><path d="M0 330h596v74H0z" fill="#1f79ee"/><rect x="30" y="102" width="536" height="8" rx="4" fill="#fff" opacity=".6"/></svg>'
-const mouth = $('#mouth'); mouth.innerHTML = BACK + FRONT
-const fly = [1, 5, 3, 9, 14, 7, 11, 16, 13, 6].map((n, i) => { const d = el('span', 'fly', icon(F[n].kind, F[n].color)); mouth.insertBefore(d, mouth.lastChild); return { d, a: Math.PI * (1.04 + .92 * (i * 3 % 10) / 9), dist: 1 + (i % 3) * .22, i, e: 1 } })
-let burst = 0
-mouth.onclick = () => { burst = performance.now() }
-let getOn = false
-vis($('#get'), on => { if (on && !getOn) { getOn = true; requestAnimationFrame(dive) } else getOn = on })
-function dive(now) {
-  if (!getOn) return
-  const r = mouth.getBoundingClientRect(), p = clamp((innerHeight * 1.02 - r.top) / (innerHeight * .62)), reach = Math.min(innerWidth * .4, 560), pop = burst ? Math.sin(Math.PI * clamp((now - burst) / 1300)) : 0
-  for (const f of fly) {
-    const goal = still.matches ? (burst && pop > .1 ? .4 : 1) : Math.min(ease(clamp(p * 1.5 - f.i * .05)), 1 - pop * .85)
-    f.e += (goal - f.e) * .16
-    const out = 1 - f.e
-    f.d.style.transform = `translate(${Math.cos(f.a) * reach * out * f.dist}px,${Math.sin(f.a) * reach * .62 * out * f.dist}px) rotate(${out * 200 * (f.i % 2 ? 1 : -1)}deg) scale(${lerp(.75, 1.15, clamp(out * 2))})`
+/* ---------- Download: the files lying about go onto the shelf, and it comes out as Shelver's mark ---------- */
+// Any moment can be looked at: document.querySelector('#shelf').seek(1.6)
+{
+  const { at, back, out, move } = window.filmKit({ el, clamp, lerp, ease }), shelf = $('#shelf'), world = el('span', 's-world'), H = 300, BOARD = 262, SIZE = 88, FOLDER = [230, 201], END = 3.7
+  const add = (cls, html) => { const n = el('span', cls, html); world.append(n); return n }
+  const LOW = { image: 53, movie: 52, folder: 55 } // where a picture's lower edge is, of 64
+  // [file, place on the shelf from its middle (none: into the folder), where it lies about: part of the width, y, turn]
+  const things = [[3, -240, -.43, 40, -24], [9, null, -.3, 165, 18], [5, 240, .4, 20, 22], [14, null, .27, 190, -16], [11, -340, -.47, 205, 14], [16, null, -.2, 15, -30], [7, 340, .46, 190, -20], [13, null, .17, 55, 28], [17, 440, .31, 90, 40], [12, -440, -.35, 105, -38], [1, null, .02, 130, -10]]
+    .map(([n, x, fx, y, r], i) => ({ n: add('s-file', icon(F[n].kind, F[n].color)), x, fx, y, r, i, low: (LOW[F[n].kind] || 59) / 64 * SIZE }))
+  const board = add('s-board'), sheet = add('s-sheet'), folder = add('s-folder', '<svg viewBox="222 280 410 358"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/></svg>')
+  shelf.append(world)
+  let V = 1000, k1 = 1, wide = 1400, from = null, knocked = null, seen = false, running = false
+  // t: since the files began to go; knock: 0…1, how far they've been thrown about again
+  function draw(t, now, knock) {
+    const first = knocked === null, mid = V / 2, gx = mid - 170
+    const wood = first ? at(t, 0, .55, out) : 1; board.style.transform = `translate(${mid}px,${BOARD}px) translateX(-50%) scaleX(${wood.toFixed(4)})`; board.style.width = V + 'px'; board.style.opacity = wood > 0 ? 1 : 0
+    let gulp = 0
+    for (const f of things) {
+      const k = knock === null ? at(t, .75 + f.i * .13, 1.5 + f.i * .13) : 1 - out(knock), arc = Math.sin(Math.PI * k), inside = f.x === null || Math.abs(f.x) + SIZE / 2 > mid
+      const mx = mid + f.fx * wide, my = f.y + Math.sin(now / 900 + f.i * 1.7) * 6 * (1 - k), tx = inside ? gx + FOLDER[0] / 2 : mid + f.x, ty = inside ? BOARD - 110 : BOARD - f.low + SIZE / 2
+      const land = knock === null && !inside ? Math.sin(Math.PI * at(t, 1.5 + f.i * .13, 1.72 + f.i * .13, k => k)) : 0
+      if (inside && knock === null) gulp += Math.sin(Math.PI * at(t, 1.4 + f.i * .13, 1.65 + f.i * .13, k => k))
+      move(f.n, lerp(mx, tx, k), lerp(my, ty, k) - arc * 95 - land * 7, 1 + arc * .22 - (inside ? k * .45 : 0), f.r * (1 - k), inside ? 1 - clamp((k - .9) * 10) : 1)
+    }
+    const drop = first ? at(t, .3, .85, back) : 1; move(folder, gx, BOARD - 10 - FOLDER[1] - (1 - drop) * 190, 1 + gulp * .045, 0, first ? clamp(at(t, .3, .5)) : 1)
+    const come = first ? at(t, 2.35, 2.9) : 1, lean = first ? at(t, 2.85, 3.4, back) : 1; move(sheet, mid + 110 + (1 - come) * 120, BOARD - 10 - 164, 1, -12 * lean, first ? at(t, 2.35, 2.6) : 1)
   }
-  requestAnimationFrame(dive)
+  function size() { const w = shelf.clientWidth; V = w < 620 ? 560 : 1000; k1 = w / V; wide = $('#get').clientWidth / k1; shelf.style.height = H * k1 + 'px'; world.style.transform = `scale(${k1})`; frame(performance.now()) }
+  function frame(now) {
+    if (still.matches) return draw(99, 0, null), false
+    if (knocked !== null) { const d = (now - knocked) / 1000; if (d < .7) draw(0, now, clamp(d / .6)); else draw(d - .1, now, null); return d < END + .1 }
+    const t = from === null ? 0 : (now - from) / 1000; draw(t, now, null); return t < END
+  }
+  function roll(now) { running = seen && frame(now); if (running) requestAnimationFrame(roll) }
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(roll) } }
+  vis($('#get'), on => { seen = on; if (on) wake(); else from = knocked = null })
+  new IntersectionObserver(es => { if (es.at(-1).isIntersecting && from === null) { from = performance.now() + 250; wake() } }, { threshold: .75 }).observe(shelf)
+  shelf.onclick = () => { if (still.matches || from === null) return; knocked = performance.now(); wake() }
+  shelf.seek = t => { seen = false; knocked = null; draw(t, 0, null) }
+  new ResizeObserver(size).observe(shelf)
 }
 
 /* The latest version, straight from GitHub; without an answer the page keeps the one it was published with */
 let asked = false
 vis($('#get'), on => { if (!on || asked) return; asked = true
-  fetch('https://api.github.com/repos/dancheskus/WinEx/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    const z = j.assets.find(a => /^WinEx-[\d.]+\.zip$/.test(a.name)); if (!z) return
+  fetch('https://api.github.com/repos/dancheskus/Shelver/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    const z = j.assets.find(a => /^Shelver-[\d.]+\.zip$/.test(a.name)); if (!z) return
     $$('.dl').forEach(a => a.href = z.browser_download_url); $('#ver').textContent = T.version.replace('{v}', j.tag_name.replace(/^v/, '')).replace('{s}', size(Math.round(z.size / 1e6))) + '.'
   }).catch(() => {})
 })
