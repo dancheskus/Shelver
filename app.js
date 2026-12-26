@@ -78,7 +78,7 @@ const COVERS = [
 const stage = $('#top'), hero = $('.cap-hero'), film = window.makeFilm({ T, icon, covers: COVERS, files: F, el, clamp, lerp, ease, still })
 $('#pin').append(film.root, film.btn)
 function layout() { // beside the text; on a phone under it, with the pause next to the download
-  const W = stage.clientWidth, H = stage.clientHeight, phone = W <= 860
+  const W = stage.clientWidth, H = stage.clientHeight, phone = matchMedia('(max-width: 860px)').matches // as in style.css: a scrollbar takes its part of W
   const x = phone ? 0 : W * .375, y = phone ? hero.offsetTop + hero.offsetHeight + 20 : 0
   Object.assign(film.root.style, { left: x + 'px', top: y + 'px' })
   film.btn.style.top = phone ? hero.offsetTop + $('.cap-hero .row').offsetTop + 4 + 'px' : ''
@@ -88,6 +88,18 @@ layout()
 let running = false
 function roll(now) { if (running) { film.tick(now); requestAnimationFrame(roll) } }
 vis(stage, on => { if (on && !running) requestAnimationFrame(roll); running = on })
+
+/* ---------- Three seconds on the first screen without scrolling: a hint that there is more below ---------- */
+{
+  const below = $('#below'), WAIT = 3
+  let seen = 0, tick = 0
+  const done = () => { clearInterval(tick); below.classList.remove('on'); removeEventListener('scroll', scrolled) }
+  const scrolled = () => { if (scrollY > 24) done() }
+  // (Only the time the page is really looked at counts, not a tab opened in the background)
+  tick = setInterval(() => { if (!document.hidden && (seen += .25) >= WAIT) { clearInterval(tick); below.classList.add('on') } }, 250)
+  addEventListener('scroll', scrolled, { passive: true }); scrolled()
+  below.addEventListener('click', e => { e.preventDefault(); done(); $('#finder').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }) })
+}
 
 /* ---------- The clips under it ---------- */
 window.makeClips({ T, icon, covers: COVERS, files: F, el, clamp, lerp, ease, still, app: $('link[rel=icon]').href })

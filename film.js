@@ -159,8 +159,10 @@ function render(now) {
   css(body, { clipPath: `inset(0 ${((1 - grown) * 100).toFixed(2)}% 0 0)`, visibility: grown ? 'visible' : 'hidden' })
   const on = t < 4.6 ? '' : a < STEP ? 'folder' : a < ENTER ? 'downloads' : t < 6.2 ? 'movies' : t < 7.8 ? 'phone' : t < 13 ? 'movies' : 'downloads', over = t > 9.85 && t < 10.55 ? 'phone' : ''
   for (const r of rows) {
-    const a = .3 + r.i * .25, k = at(t, a, a + .75, out), p = at(t, a, a + .8, back), d = r.i % 2 ? 1 : -1
-    move(r.n, d * (1 - p) * (190 + r.i * 9), r.y + (1 - p) * (r.i % 3 - 1) * 130, 1 + (1 - k) * .9, d * (1 - p) * 24, at(t, a, a + .25, line))
+    // One after another, top to bottom: each rises a little into its own place, its picture grows with it
+    const a = .3 + r.i * .24, k = at(t, a, a + .6, out)
+    move(r.n, 0, r.y + (1 - k) * 20, 1, 0, at(t, a, a + .35, line))
+    if (r.key) css(r.n.firstChild, { transform: `scale(${lerp(.55, 1, k).toFixed(3)})` })
     if (r.key) { const c = 'f-abs f-row' + (over === r.key ? ' over' : on === r.key ? ' on' : ''); if (r.n.className !== c) r.n.className = c }
   }
   css(ROW('phone').n.lastChild, { transform: `scaleX(${at(t, 10.3, 11.1).toFixed(3)})`, opacity: between(t, 10.25, 11.6).toFixed(2) })
