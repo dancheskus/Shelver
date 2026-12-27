@@ -2,9 +2,9 @@
 
 A free file manager and workspace organizer for Mac that can replace Finder.
 
-[**Website**](https://dancheskus.github.io/Shelver/) · [**Download**](https://github.com/dancheskus/Shelver/releases/latest) · [**Report a problem**](https://github.com/dancheskus/Shelver/issues)
+[**Website**](https://getshelver.com/) · [**Download**](https://github.com/dancheskus/Shelver/releases/latest) · [**Report a problem**](https://github.com/dancheskus/Shelver/issues)
 
-![Shelver](https://dancheskus.github.io/Shelver/og-en.png)
+![Shelver](https://getshelver.com/og-en.png)
 
 This repository holds Shelver's website and its releases. The source code isn't public.
 
