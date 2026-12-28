@@ -377,15 +377,15 @@ const keys = words => { const n = kids(words.map(w => `<kbd>${w}</kbd>`).join(''
     } })
 }
 {
-  const CROSS = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>', TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', TRY = 1, HIT = 3.7
-  const card = put(kids(`<b>${L.privacy}</b><p><img src="${app}" alt=""><span>Shelver</span><em>${L.anyway}</em></p>`, 'f-abs c-board c-allow'), 80, 110, 480, 180), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), no = kids(CROSS, 'f-abs c-ok c-no'), yes = kids(TICK, 'f-abs c-ok')
-  clip('allow', { length: 6.6, poster: 3.4, things: [card, logo, no, yes], clicks: [TRY - .22, TRY, HIT], seen: [.2, 4.5],
+  const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', TRY = 1, HIT = 3.7
+  const card = put(kids(`<b>${L.fromWeb}</b><p><img src="${app}" alt=""><span>Shelver</span><em>${L.open}</em></p>`, 'f-abs c-board c-allow'), 80, 110, 480, 180), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), yes = kids(TICK, 'f-abs c-ok')
+  clip('allow', { length: 6.6, poster: 3.4, things: [card, logo, yes], clicks: [TRY - .22, TRY, HIT], seen: [.2, 4.5],
     camera: [[0, [320, 200, 440, 9, -5]], [1.8, [320, 200, 400, 4, -2], line], [2.7, [320, 200, 580, 0, 0]], [3.9, [350, 205, 520, -5, 2], line], [4.8, [320, 200, 440, 0, 0]], [6.6, [320, 200, 410, 4, -2], line]],
     mouse: [[.2, [450, 330]], [.75, [325, 210]], [1.8, [325, 210]], [3.4, [436, 225]], [3.9, [436, 225]], [4.5, [500, 330]]],
     draw(t) {
-      const shake = t > TRY + .2 && t < TRY + .75 ? Math.sin((t - TRY) * 46) * 9 * (1 - at(t, TRY + .2, TRY + .75, line)) : 0, page = at(t, 2.1, 2.6, back) * (1 - at(t, HIT + .25, HIT + .6)), away = at(t, 1.95, 2.3), again = at(t, HIT + .45, HIT + 1, back)
-      move(logo, 320 + shake, 200, t < 3 ? 1.7 * (1 - away * .5) : lerp(.6, 1.7, again), 0, t < 3 ? 1 - away : clamp(again * 1.5))
-      const n = at(t, TRY + .2, TRY + .5, back); move(no, 374 + shake, 252, Math.max(0, n), 0, clamp(n) * (1 - away)); const y = at(t, HIT + .85, HIT + 1.25, back); move(yes, 374, 252, Math.max(0, y), 0, clamp(y))
+      const press = Math.sin(Math.PI * at(t, TRY, TRY + .3, line)) * .12, page = at(t, 2.1, 2.6, back) * (1 - at(t, HIT + .25, HIT + .6)), away = at(t, 1.95, 2.3), again = at(t, HIT + .45, HIT + 1, back)
+      move(logo, 320, 200, t < 3 ? 1.7 * (1 + press) * (1 - away * .5) : lerp(.6, 1.7, again), 0, t < 3 ? 1 - away : clamp(again * 1.5))
+      const y = at(t, HIT + .85, HIT + 1.25, back); move(yes, 374, 252, Math.max(0, y), 0, clamp(y))
       move(card, 0, (1 - page) * 30, lerp(.85, 1, page), 0, clamp(page)); show(card, 'on', t > HIT - .05 && t < HIT + .3)
     } })
 }
