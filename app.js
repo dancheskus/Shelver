@@ -150,7 +150,7 @@ window.makeClips({ T, icon, covers: COVERS, files: F, el, clamp, lerp, ease, sti
 let asked = false
 vis($('#get'), on => { if (!on || asked) return; asked = true
   fetch('https://api.github.com/repos/dancheskus/Shelver/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    const z = j.assets.find(a => /^Shelver-[\d.]+\.zip$/.test(a.name)); if (!z) return
+    const z = j.assets.find(a => /^Shelver-[\d.]+\.dmg$/.test(a.name)); if (!z) return
     $$('.dl').forEach(a => a.href = z.browser_download_url); $('#ver').textContent = T.version.replace('{v}', j.tag_name.replace(/^v/, '')).replace('{s}', size(Math.round(z.size / 1e6))) + '.'
   }).catch(() => {})
 })

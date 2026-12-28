@@ -364,16 +364,30 @@ const keys = words => { const n = kids(words.map(w => `<kbd>${w}</kbd>`).join(''
     } })
 }
 
-/* ---------- Setting up: into Applications, past macOS's refusal, through the assistant ---------- */
+/* ---------- Setting up: the disk image's window (Resources/dmg), past macOS's question, through the assistant ---------- */
 {
-  const zip = kids(icon('zip', '#f0a51c') + '<span>Shelver.zip</span>', 'f-abs c-thing'), apps = kids(icon('folder', '#45a5ff') + `<span>${L.apps}</span>`, 'f-abs c-thing'), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), OPEN = 1.2, TAKE = 2.5, DROP = 3.6
-  clip('install', { length: 5.6, poster: 3.1, things: [zip, apps, logo], clicks: [OPEN - .22, OPEN, TAKE], seen: [.2, 4.8],
-    camera: [[0, [230, 200, 470, 10, -5]], [1.2, [220, 200, 430, 5, -3], line], [2.4, [320, 200, 620, 0, 0]], [3.6, [340, 200, 590, -4, 2], line], [5.6, [400, 200, 510, -8, 3], line]],
-    mouse: [[.2, [330, 360]], [.85, [172, 205]], [2.6, [172, 205]], [DROP - .1, [482, 205]], [DROP + .15, [482, 205]], [4.8, [400, 350]]],
+  const OPEN = 1.1, TAKE = 2.4, DROP = 3.6, LEFT = 195, RIGHT = 445, Y = 190
+  const ray = d => `${(115 + 700 * Math.cos(d * Math.PI / 180)).toFixed(0)} ${(130 + 700 * Math.sin(d * Math.PI / 180)).toFixed(0)}`
+  const rays = Array.from({ length: 20 }, (_, i) => `<path d="M115 130L${ray(i * 18)}L${ray(i * 18 + 9)}z"/>`).join('')
+  const books = [['#ee4f8b', 60, 11, 40], ['#ffce46', 73, 13, 33], ['#22a565', 88, 11, 37], ['#7a5cff', 385, 11, 38], ['#fff', 398, 13, 31], ['#ff7a59', 413, 11, 41]].map(([c, x, w, h]) => `<rect x="${x}" y="${272 - h}" width="${w}" height="${h}" rx="2" fill="${c}"/>`).join('')
+  const folders = [['#ffce46', 122], ['#ff9f6b', 180], ['#45a5ff', 238], ['#ee4f8b', 296]].map(([c, x]) => `<path d="M${x} 240a4 4 0 014-4h11l5 6h20a4 4 0 014 4v26h-44z" fill="${c}"/>`).join('')
+  const dmg = kids(`<svg viewBox="0 0 64 64"><path d="M12 12h40l8 30v8a5 5 0 01-5 5H9a5 5 0 01-5-5v-8z" fill="#fff"/><path d="M4 42h56v8a5 5 0 01-5 5H9a5 5 0 01-5-5z" fill="#c9d6ee"/><circle cx="52" cy="48.5" r="2" fill="#22a565"/><image href="${app}" x="19" y="13" width="26" height="26"/></svg><span>Shelver.dmg</span>`, 'f-abs c-thing')
+  const win = put(kids(`<svg viewBox="0 0 480 300"><clipPath id="c-dmg"><rect width="480" height="300" rx="14"/></clipPath><g clip-path="url(#c-dmg)"><path d="M0 0h480v300H0z" fill="#1054d6"/><g fill="#1b61e4">${rays}</g><circle cx="115" cy="130" r="68" fill="#ffce46"/><circle cx="365" cy="130" r="68" fill="#a9ceff"/><path d="M0 200h480v100H0z" fill="#0a2f8f"/><rect x="22" y="182" width="436" height="34" rx="10" fill="#fff"/><rect x="22" y="272" width="436" height="9" rx="4.5" fill="#fff"/>
+    <path d="M192 88Q240 58 286 84" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M286 68l5 19-19 4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${books}${folders}
+    <path d="M0 0h480v26H0z" fill="#eef1f7"/><circle cx="15" cy="13" r="5" fill="#ff5f57"/><circle cx="31" cy="13" r="5" fill="#febc2e"/><circle cx="47" cy="13" r="5" fill="#28c840"/></g>
+    <g font-family="system-ui" font-size="13.5" font-weight="600" text-anchor="middle" fill="#0b1b44"><text x="240" y="18">Shelver</text><text x="115" y="204">Shelver</text><text x="365" y="204">Applications</text></g></svg>`, 'f-abs c-dmg'), 80, 60, 480, 300)
+  const apps = kids(icon('folder', '#2f7df6'), 'f-abs c-into'), logo = kids(`<img src="${app}" alt="">`, 'f-abs c-logo'), ring = kids('', 'f-abs c-wave')
+  clip('install', { length: 5.8, poster: 3.05, things: [win, apps, ring, logo, dmg], clicks: [OPEN - .22, OPEN, TAKE], seen: [.2, 4.9],
+    camera: [[0, [320, 200, 440, 8, -4]], [1.1, [320, 200, 410, 4, -2], line], [2, [320, 210, 560, 0, 0]], [3.6, [325, 210, 540, -3, 2], line], [5.8, [345, 210, 500, -6, 3], line]],
+    mouse: [[.2, [470, 350]], [.8, [325, 205]], [1.4, [325, 205]], [2.2, [LEFT + 8, Y + 8]], [2.5, [LEFT + 8, Y + 8]], [DROP - .1, [RIGHT + 6, Y + 8]], [DROP + .15, [RIGHT + 6, Y + 8]], [4.9, [400, 340]]],
     draw(t, mx, my) {
-      const o = at(t, OPEN + .1, OPEN + .65, back), d = at(t, DROP, DROP + .35), held = t > TAKE && t < DROP
-      move(zip, 170, 205, 1 + Math.sin(Math.PI * at(t, OPEN, OPEN + .3, line)) * .12, 0, 1 - at(t, OPEN + .15, OPEN + .4)); move(apps, 480, 205, 1 + Math.sin(Math.PI * at(t, DROP + .15, DROP + .55, line)) * .14)
-      show(apps, 'over', held && mx > 420); move(logo, t < TAKE ? 170 : held ? mx - 2 : 480, t < TAKE ? 195 : held ? my - 10 : 195, lerp(.4, 1.5, o) * (1 - d * .75), held ? -5 : 0, clamp(o * 1.5) * (1 - at(t, DROP + .2, DROP + .35)))
+      const o = at(t, OPEN + .1, OPEN + .6, back), seen = clamp(o * 1.5), gone = at(t, DROP, DROP + .3), held = t > TAKE && t < DROP, wave = at(t, DROP, DROP + .7, out)
+      move(dmg, 320, 205, 1 + Math.sin(Math.PI * at(t, OPEN, OPEN + .3, line)) * .12, 0, 1 - at(t, OPEN + .15, OPEN + .4))
+      move(win, 0, (1 - o) * 14, lerp(.4, 1, o), 0, seen)
+      move(apps, RIGHT, Y, lerp(.4, 1, o) * (1 + Math.sin(Math.PI * at(t, DROP + .1, DROP + .5, line)) * .16), 0, seen); show(apps, 'over', held && mx > 390)
+      move(ring, RIGHT, Y, lerp(.7, 1.6, wave), 0, wave > 0 ? 1 - wave : 0)
+      const lift = held ? Math.sin(Math.PI * clamp((mx - LEFT) / (RIGHT - LEFT))) * 26 : 0
+      move(logo, held ? mx - 4 : t < TAKE ? LEFT : RIGHT, held ? my - 6 - lift : Y, lerp(.4, held ? 1.12 : 1, o) * (1 - gone * .7), held ? 5 : 0, seen * (1 - at(t, DROP + .12, DROP + .3)))
     } })
 }
 {

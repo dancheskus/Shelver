@@ -25,8 +25,8 @@ This repository holds Shelver's website and its releases. The source code isn't 
 Shelver is in beta, and during the beta all of it is free. After the beta the basic features stay free.
 It needs a Mac with Apple silicon and macOS 26 or later. It speaks English and Russian.
 
-1. Download `Shelver-<version>.zip` from [Releases](https://github.com/dancheskus/Shelver/releases/latest),
-   unzip it and move `Shelver.app` to Applications.
+1. Download `Shelver-<version>.dmg` from [Releases](https://github.com/dancheskus/Shelver/releases/latest),
+   open it and drag Shelver to Applications.
 2. Open it. macOS asks once whether to open an app downloaded from the internet: click “Open”. Shelver is
    signed with a Developer ID and notarized by Apple.
 3. The setup assistant takes it from there. After that Shelver updates itself.
