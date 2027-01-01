@@ -50,12 +50,6 @@ function icon(kind, c) {
 }
 const F = DATA.map((d, i) => ({ name: T.files[i], kind: d[0], color: d[1], zone: d[2] }))
 
-/* ---------- Languages ---------- */
-$$('[data-lang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang) } catch {} }))
-
-// Opened as a file, a folder link needs its page's name
-if (location.protocol === 'file:') $$('[data-lang]').forEach(a => a.href = a.getAttribute('href') + 'index.html')
-
 /* ---------- On a phone: the link goes to the Mac ---------- */
 const handheld = /iPhone|iPad|Android/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)
 if (handheld && navigator.share) {

@@ -44,7 +44,9 @@ function pane(x, y, w, h, rows, name, own) {
   const icons = ZONES.flatMap(([x, y, w, h, cols, z]) => files.filter(f => f.zone === z).slice(0, z ? 5 : 6).map((f, i, own) =>
     ({ z, n: kids(icon(f.kind, f.color), 'f-abs c-icon'), x: x + w / cols * (i % cols + .5), y: y + HEAD + (h - HEAD) / Math.ceil(own.length / cols) * ((i / cols | 0) + .5) })))
   icons.forEach((it, i) => { const a = i * 2.399 + .5, d = Math.sqrt((i + .8) / icons.length); it.mx = 320 + Math.cos(a) * d * 285; it.my = 200 + Math.sin(a) * d * 165; it.r = i * 47 % 50 - 25 })
-  const card = put(kids(`<b>${L.use}</b><i></i>`, 'f-abs c-card'), 110, 160, 420, 80), FLIP = 1.7, ROLL = 5.3, OPEN = 6.7, TITLE = [417, 222]
+  const pen = document.createElement('canvas').getContext('2d'); pen.font = '700 18px system-ui, -apple-system, sans-serif'
+  // (A long text gets smaller: the switch stays where the pointer clicks it)
+  const card = put(kids(`<b style="font-size:${Math.min(18, 18 * 290 / pen.measureText(L.use).width).toFixed(1)}px">${L.use}</b><i></i>`, 'f-abs c-card'), 110, 160, 420, 80), FLIP = 1.7, ROLL = 5.3, OPEN = 6.7, TITLE = [417, 222]
   clip('desktop', {
     length: 8.2, poster: 4.6, things: [...zones, ...icons.map(i => i.n), card], clicks: [FLIP, ROLL, OPEN], seen: [.4, 7.9],
     camera: [[0, [322, 200, 540, 12, -6]], [1.7, [322, 200, 480, 5, -3], line], [2.9, [320, 200, 650, 0, 0]], [4.4, [320, 200, 640, 0, 0], line], [5.2, [410, 250, 480, -8, 3]], [8.2, [410, 245, 460, -5, 2], line]],
@@ -167,7 +169,7 @@ function pane(x, y, w, h, rows, name, own) {
   const forFolder = menu([item('open', 'open'), item('tab', 'tab'), '-', ['dots', COLORS.map(c => `<b style="background:${c}"></b>`).join(''), 34], item('tags', 'tags'), item('customize', 'customize'), '-', item('properties', 'properties')])
   const forPhoto = menu([item('open', 'open'), item('openWith', 'with', 1), '-', item('right', 'right'), item('left', 'left'), item('wall', 'wall'), '-', item('properties', 'properties')])
   const forApp = menu([item('open', 'open'), '-', item('path', 'path'), item('compress', 'compress', 1), '-', item('uninstall', 'bin'), item('properties', 'properties')])
-  const forNote = menu([item('open', 'open'), item('openWith', 'with', 1), ...OWN.map(([name, c], i) => ['own' + i, badge(c) + `<span>${M.openIn}${name}</span>`, 0]), '-', item('path', 'path'), '-', item('properties', 'properties')])
+  const forNote = menu([item('open', 'open'), item('openWith', 'with', 1), ...OWN.map(([name, c], i) => ['own' + i, badge(c) + `<span>${M.openIn.includes('{n}') ? M.openIn.replace('{n}', name) : M.openIn + name}</span>`, 0]), '-', item('path', 'path'), '-', item('properties', 'properties')])
 
   const player = '<svg viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="14" fill="#ff5c7a"/><circle cx="32" cy="32" r="17" fill="#fff"/><path d="M27 23v18l15-9z" fill="#ff5c7a"/></svg>'
   const thing = (html, name) => { const n = kids(`<div>${html}</div><span>${name}</span>`, 'f-abs c-thing'); n.pic = n.firstChild; return n }

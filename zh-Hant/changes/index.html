@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelver 的新功能</title>
+<meta name="description" content="Shelver 各版本的新內容，由新到舊排列。">
+<meta name="theme-color" content="#1054D6">
+<link rel="canonical" href="https://getshelver.com/zh-Hant/changes/">
+<link rel="alternate" hreflang="en" href="https://getshelver.com/changes/">
+<link rel="alternate" hreflang="ru" href="https://getshelver.com/ru/changes/">
+<link rel="alternate" hreflang="de" href="https://getshelver.com/de/changes/">
+<link rel="alternate" hreflang="es" href="https://getshelver.com/es/changes/">
+<link rel="alternate" hreflang="fr" href="https://getshelver.com/fr/changes/">
+<link rel="alternate" hreflang="it" href="https://getshelver.com/it/changes/">
+<link rel="alternate" hreflang="pl" href="https://getshelver.com/pl/changes/">
+<link rel="alternate" hreflang="pt-BR" href="https://getshelver.com/pt-BR/changes/">
+<link rel="alternate" hreflang="uk" href="https://getshelver.com/uk/changes/">
+<link rel="alternate" hreflang="zh-Hans" href="https://getshelver.com/zh-Hans/changes/">
+<link rel="alternate" hreflang="zh-Hant" href="https://getshelver.com/zh-Hant/changes/">
+<link rel="alternate" hreflang="ja" href="https://getshelver.com/ja/changes/">
+<link rel="alternate" hreflang="ko" href="https://getshelver.com/ko/changes/">
+<link rel="alternate" hreflang="x-default" href="https://getshelver.com/changes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelver 的新功能">
+<meta property="og:description" content="Shelver 各版本的新內容，由新到舊排列。">
+<meta property="og:url" content="https://getshelver.com/zh-Hant/changes/">
+<meta property="og:image" content="https://getshelver.com/og-zh-Hant.png">
+<meta property="og:site_name" content="Shelver">
+<meta property="og:locale" content="zh_TW">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css?0e196f3b">
+<script>
+// As on the first page: the browser's language, or the one chosen here before
+(function () {
+  var langs = ["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"], saved = null, own = navigator.language
+  own = /^zh/i.test(own) ? (/hant|tw|hk|mo/i.test(own) ? 'zh-Hant' : 'zh-Hans') : /^pt/i.test(own) ? 'pt-BR' : own.toLowerCase()
+  try { saved = localStorage.getItem('lang') } catch (e) {}
+  var want = langs.indexOf(saved) >= 0 ? saved : langs.filter(function (l) { return own === l || own.split('-')[0] === l })[0] || 'en'
+  if (location.protocol !== 'file:' && 'zh-Hant' === 'en' && want !== 'en') location.replace('../../' + want + '/changes/' + location.hash)
+})()
+</script>
+</head>
+<body class="changes">
+<a class="skip" href="#list">跳至內容</a>
+
+<header class="bar">
+  <div class="bar-right">
+    <details class="langs"><summary aria-label="語言: 繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>繁體中文<svg class="langs-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="../../de/changes/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../../changes/" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../../es/changes/" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="../../fr/changes/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../../it/changes/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../../pl/changes/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../../pt-BR/changes/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../../ru/changes/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../../uk/changes/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li><li><a href="../../ko/changes/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../../ja/changes/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../../zh-Hans/changes/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../../zh-Hant/changes/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></a></li></ul></details>
+    <a class="btn btn-small" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">下載</a>
+  </div>
+</header>
+
+<main>
+<section class="changes-top">
+  <a class="foot-brand" href="../"><svg viewBox="184 280 656 454" width="46" height="32" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</a>
+  <h1>Shelver 的<wbr>新<wbr>功能</h1>
+  <p>Shelver 各版本的新內容，由新到舊排列。</p>
+</section>
+<section id="list" class="changes-list">
+<article id="v0.9.73"><header><h2><a href="#v0.9.73">0.9.73</a></h2><time datetime="2026-12-31">2026年12月31日</time></header><div><h3>在<wbr>其他 App 中<wbr>選擇<wbr>檔案</h3><ul><li><b>Shelver 的視窗會立即打開。</b> 當 App 要求你選擇檔案時，你不會再先看到 macOS 的視窗。</li><li><b>視窗會在正確的檔案夾中打開。</b> Shelver 會記住每個 App 一開始使用的檔案夾。第一次與某個 App 搭配使用時，檔案可能需要片刻才會出現。</li><li>當 App 要求選擇檔案夾時，「打開」按鈕現在一律可以使用。</li></ul><h3>瀏覽器<wbr>延伸<wbr>功能</h3><ul><li>你現在可以從瀏覽器自己的商店安裝延伸功能。設定中的按鈕會帶你前往。</li></ul><h3>視窗<wbr>與<wbr>標籤<wbr>頁</h3><ul><li>將視窗中唯一的標籤頁拖到另一個視窗的左側或右側邊緣，即可並排查看兩個檔案夾。</li></ul><h3>修正</h3><ul><li>在小型視窗中，媒體資料庫不會再導致 Shelver 結束。</li></ul></div></article>
+<article id="v0.9.72"><header><h2><a href="#v0.9.72">0.9.72</a></h2><time datetime="2026-12-29">2026年12月29日</time></header><div><h3>更新<wbr>項目</h3><ul><li><b>更新結果會直接顯示在設定中。</b> 你可以在那裡查看是否有新版本及其新功能，不會出現額外的視窗。</li><li>選單中的「檢查更新項目⋯」會帶你前往該處，並立即開始檢查。</li><li>「稍後」現在代表明天：同一個版本不會在一分鐘後再次提示。</li></ul><h3>設定<wbr>輔助<wbr>程式</h3><ul><li>關於分享統計資料的頁面更簡單了：只有「是」和「否」兩個按鈕。</li></ul></div></article>
+<article id="v0.9.71"><header><h2><a href="#v0.9.71">0.9.71</a></h2><time datetime="2026-12-29">2026年12月29日</time></header><div><h3>主題</h3><ul><li><b>Shelver 有主題了。</b> 在「設定」▸「外觀」中，從十一種現成的淺色和深色主題中選擇。所有視窗都會同時更改。</li><li><b>可透視的視窗。</b> 讓桌面透過視窗顯現：透明、模糊或如同玻璃。</li><li><b>製作你自己的主題。</b> 選擇顏色並立即查看效果，然後儲存主題。</li></ul><h3>設定</h3><ul><li><b>「關於Shelver」</b>是新的頁面，包含版本、更新項目和新功能。</li><li>設定一律會從第一頁打開。</li><li>目前無法使用的選項會變成灰色，而且只有按一下開關本身時，開關才會切換。</li><li>Dock 中的每個檔案夾都有自己的一行，你也可以將已移除的檔案夾放回。</li></ul><h3>Finder 與<wbr>桌面</h3><ul><li>使用 Shelver 取代 Finder 時，按一下 Dock 中的 Finder 會打開 Shelver，且 Shelver 會在你登入時啟動。</li></ul><h3>Windows 磁碟</h3><ul><li>如果你還無法儲存到 Windows 磁碟，Shelver 會提示你開啟此功能，或告訴你缺少什麼。</li></ul></div></article>
+<article id="v0.9.70"><header><h2><a href="#v0.9.70">0.9.70</a></h2><time datetime="2026-12-28">2026年12月28日</time></header><div><h3>側邊<wbr>欄</h3><ul><li><b>將側邊欄中的任何項目拖出即可打開。</b> 拖放到檔案區域的左側或右側邊緣，即可並排顯示兩個檔案夾；拖放到視窗外，則會打開新視窗。</li></ul><h3>隱私權</h3><ul><li><b>除非你同意，否則 Shelver 不會傳送統計資料或錯誤報告。</b> 一個開關即可控制所有項目，且一開始是關閉的。檔案的名稱和內容絕不會傳送。</li><li>在此之前，Shelver 的每日檢查也會傳送代表你 Mac 的代碼，用來計算使用者人數。現在只有在你同意或輸入授權金鑰時才會傳送。</li><li>如果你先前已同意分享統計資料，Shelver 會再次詢問你。</li></ul><h3>設定<wbr>輔助<wbr>程式</h3><ul><li>如果 Shelver 在中途重新啟動，輔助程式會從上次停止的地方繼續。</li><li>權限頁面更寬敞，也少了一個步驟。</li></ul><h3>下載</h3><ul><li>若要安裝 Shelver，請打開下載的檔案，然後將 Shelver 拖到「應用程式」。更新項目仍會自動安裝。</li></ul></div></article>
+<article id="v0.9.69"><header><h2><a href="#v0.9.69">0.9.69</a></h2><time datetime="2026-12-28">2026年12月28日</time></header><div><h3>更<wbr>容易<wbr>打開</h3><ul><li><b>第一次打開 Shelver 時，macOS 不會再拒絕打開。</b> 按兩下 Shelver，然後按一下「打開」。</li><li><b>如果你已有 Shelver，請自行下載此版本一次。</b> 較舊的版本無法自行更新到此版本。請將新的 Shelver 放入「應用程式」，取代舊版本。你的設定會保留，但 macOS 可能會再次要求權限。</li></ul><h3>測試<wbr>版</h3><ul><li>Shelver 目前為測試版，所有功能皆為免費。測試結束後，基本功能仍會免費。</li><li>每個測試版可使用 90 天，或使用至測試結束。Shelver 會提前一週提醒你，並提供新版本。你的檔案、標籤和設定都不會受到影響。</li><li>設定中新的「授權」頁面會顯示目前的狀態。</li><li>Shelver 每天會檢查一次授權並尋找新版本。它會傳送自己的版本、macOS 的版本和代表你 Mac 的代碼，但不會傳送名稱或檔案。</li><li>只有在你開啟後，才會傳送統計資料和錯誤報告。</li></ul></div></article>
+<article id="v0.9.68"><header><h2><a href="#v0.9.68">0.9.68</a></h2><time datetime="2026-12-28">2026年12月28日</time></header><div><h3>封<wbr>存檔</h3><ul><li><b>更改 ZIP 或 7z 封存檔的密碼。</b> 在封存檔上按右鍵，然後選擇「更改密碼⋯」。如果發生問題或你取消操作，舊的封存檔會維持原狀。</li></ul><h3>用 Shelver 取代 Finder</h3><ul><li>當 Shelver 取代 Finder 時，<b>從其他 App 打開的檔案夾現在會在 Shelver 中打開</b>。你可以在「設定」▸「Finder」中關閉此功能。</li></ul><h3>設定<wbr>與<wbr>首次<wbr>啟動</h3><ul><li><b>設定採用全新外觀</b>，左側有頁面列表。</li><li>設定輔助程式更簡短了：只有五個畫面。</li><li><b>「Shelver的更多功能」</b>是一個新視窗，介紹值得一試的功能，例如並排兩個檔案夾、排列視窗，以及將檔案傳送到 iPhone。</li><li>你可以在「設定」▸「動作」中移除自己的快速動作。</li></ul><h3>媒體</h3><ul><li>專輯、影集和季會各自顯示為一行，並可以展開。</li><li>有聲書的檔案列有不同作者時，不會再被分成兩本。</li></ul><h3>修正</h3><ul><li>重新連接多個螢幕時，桌面圖像會留在原處。</li><li>小型訊息和面板的圓角後方不會再露出直角。</li></ul></div></article>
+<article id="v0.9.67"><header><h2><a href="#v0.9.67">0.9.67</a></h2><time datetime="2026-12-28">2026年12月28日</time></header><div><h3>封<wbr>存檔</h3><ul><li><b>為封存檔設定密碼。</b> 壓縮檔案時，選擇「ZIP（含密碼）⋯」或「7z（含密碼）⋯」。Shelver 會要求輸入兩次密碼，避免你因打錯字而無法打開。</li><li>使用 7z 時，檔案名稱也會隱藏。使用 ZIP 時，任何人都能看到檔案名稱，且密碼只能包含拉丁字母、數字和符號。</li><li>若要打開這種 ZIP，對方可能需要 7-Zip 或 Shelver 之類的 App。</li></ul></div></article>
+<article id="v0.9.66"><header><h2><a href="#v0.9.66">0.9.66</a></h2><time datetime="2026-12-27">2026年12月27日</time></header><div><h3>設定<wbr>輔助<wbr>程式</h3><ul><li><b>排列視窗時，以圖片顯示你的視窗。</b> 當視窗旁還有空間時，Shelver 會建議可放在該處的其他視窗。你現在可以直接在輔助程式中開啟視窗圖片。若未開啟，則會顯示 App 的圖像。</li><li>如果 macOS 重新啟動 Shelver，輔助程式會從上次停止的地方繼續。</li></ul><h3>修正</h3><ul><li>關閉輔助程式後，它不會再次打開。</li></ul></div></article>
+<article id="v0.9.65"><header><h2><a href="#v0.9.65">0.9.65</a></h2><time datetime="2026-12-27">2026年12月27日</time></header><div><h3>在<wbr>瀏覽器<wbr>中<wbr>選擇<wbr>檔案</h3><ul><li><b>瀏覽器延伸功能會自動連接 Shelver。</b> 不需要再於 Shelver 中進行任何設定。</li><li>在先前無法連接的 Mac 上，延伸功能現在也能在 Firefox 中使用。</li></ul><h3>修正</h3><ul><li>打開兩個 Shelver 副本時，鍵盤快速鍵不會再將視窗移動兩次。</li></ul></div></article>
+<article id="v0.9.64"><header><h2><a href="#v0.9.64">0.9.64</a></h2><time datetime="2026-12-27">2026年12月27日</time></header><div><p><b>檔案的快速動作。</b> 在檔案上按右鍵，即可轉換檔案、與其他檔案合併或縮小檔案，不需要其他 App。你的原始檔案絕不會更改。</p><h3>快速<wbr>動作</h3><ul><li><b>「轉換影像⋯」</b>可將圖片儲存為 JPEG、PNG、HEIC 等格式，並採用你選擇的大小和品質。你可以選擇不保留照片的拍攝位置。</li><li><b>「製作PDF」</b>可將圖片和 PDF 合併成一個檔案。</li><li><b>「移除背景」</b>可擷取圖片中的主體。</li><li><b>「編碼視訊⋯」</b>可縮小視訊，或只儲存其中的聲音。</li><li><b>「編碼音訊⋯」</b>可將音樂儲存為其他格式，並保留歌曲的詳細資訊和封面。</li><li><b>「標示」</b>可打開圖片和 PDF，讓你在上面繪圖和書寫。</li><li>你在「捷徑」和 Automator 中的動作也可以加入這裡。在「設定」▸「動作」中選擇要顯示的項目。</li></ul><h3>選擇<wbr>檔案</h3><ul><li>Shelver 有自己的檔案選擇視窗，提供側邊欄、搜尋和所有顯示方式。</li><li>它也能在其他 App 中打開，取代 macOS 的視窗。請在「設定」▸「Finder」中開啟。</li><li>使用瀏覽器延伸功能時，網站要求檔案也會打開此視窗。</li></ul><h3>桌面</h3><ul><li>Shelver 會記住每組螢幕的桌面排列方式。</li><li>區域不會再互相重疊，你也可以選擇區域之間的間距。</li><li>每個區域都能以自己的方式排序圖像。</li><li>關閉格線時，圖像會停留在你放下的確切位置。</li><li>按兩下背景圖片不會再隱藏所有項目。</li></ul><h3>iPhone 和 iPad</h3><ul><li>沒有封面的電影和單集可以從線上電影資料庫 TMDB 取得海報。你需要自己的免費金鑰。</li><li>可用空間的計算方式與 Finder 相同；透過 Wi‑Fi 傳送大量內容時，Shelver 會建議使用連接線。</li></ul><h3>修正</h3><ul><li>按空白鍵打開的預覽不會再是空白的。</li><li>從選單列圖像打開的設定和新視窗會顯示在最前面。</li></ul></div></article>
+<article id="v0.9.63"><header><h2><a href="#v0.9.63">0.9.63</a></h2><time datetime="2026-12-26">2026年12月26日</time></header><div><p><b>WinEx 現在改名為 Shelver</b>，並換上新的名稱和圖像。WinEx 無法自行更新為 Shelver，因此請下載 Shelver，將它移到「應用程式」，並再次授予權限。在 WinEx 中儲存的設定無法載入。</p><h3>設定<wbr>輔助<wbr>程式</h3><ul><li>短片會說明每個選項的作用。</li><li>需要權限的步驟會顯示應開啟哪個開關。</li><li>快速切換頁面時，頁面不會再互相重疊。</li></ul><h3>設定</h3><ul><li>「一般」中的<b>「移除Shelver⋯」</b>會移除 App，並恢復它在你的 Mac 上所作的更改。你的檔案會留在原處。</li></ul><h3>iPhone 和 iPad</h3><ul><li>拖放音樂、電影和書籍的空間更大了：右側有一個寬敞的面板。</li></ul><h3>修正</h3><ul><li>將視窗拖到另一個螢幕時，視窗不會再從滑鼠旁跳開。</li><li>你可以將 Shelver 圖像從輔助程式拖到「系統設定」的列表中。</li></ul></div></article>
+<article id="v0.9.62"><header><h2><a href="#v0.9.62">0.9.62</a></h2><time datetime="2026-12-26">2026年12月26日</time></header><div><h3>iPhone 和 iPad</h3><ul><li><b>將檔案拷貝到 iPhone 或 iPad 時可以查看進度</b>：已完成多少、速度和剩餘時間。你可以暫停或取消。</li><li><b>有聲書會在「書籍」中保留章節。</b> 如果你先前傳送過有聲書，請從裝置上刪除，然後重新傳送。</li></ul><h3>修正</h3><ul><li>剩餘時間不會再忽長忽短。</li><li>按一下選單列圖像時，不會再將其他 App 的視窗移到最前。</li></ul></div></article>
+<article id="v0.9.61"><header><h2><a href="#v0.9.61">0.9.61</a></h2><time datetime="2026-12-26">2026年12月26日</time></header><div><h3>修正</h3><ul><li>移除 App 中用來打開伺服器的部分時，你的伺服器及其名稱和圖像都會保留在側邊欄中。先前消失的伺服器也會重新出現。</li></ul></div></article>
+<article id="v0.9.60"><header><h2><a href="#v0.9.60">0.9.60</a></h2><time datetime="2026-12-26">2026年12月26日</time></header><div><h3>將<wbr>音樂、<wbr>電影<wbr>和<wbr>書籍<wbr>傳送<wbr>到 iPhone 或 iPad</h3><p><b>將檔案拖到側邊欄中的裝置，它們就會出現在「音樂」、TV 和「書籍」中。</b> 可透過連接線或 Wi‑Fi 使用。</p><ul><li>Shelver 會自動分辨歌曲、電影、影集、書籍、有聲書和鈴聲。</li><li>裝置無法打開的檔案會在傳送過程中轉換。MP3 檔案夾可以變成一本包含章節的有聲書。你的原始檔案會維持原狀。</li><li>傳送前，你可以修正標題、封面和歌詞。</li><li>新的「媒體」標籤頁會以封面顯示裝置上的內容。你可以在那裡更改封面，並刪除你傳送的項目。</li><li>如果連線中斷，傳送會從停止的地方繼續。</li><li>Shelver 會在網路上尋找說明和封面。</li></ul><h3>歌曲<wbr>詳細<wbr>資訊</h3><p><b>編輯歌曲的標題、藝人和封面，還能一次編輯多首。</b> Shelver 也可以為你自動填入，並在網路上尋找歌詞。</p><h3>視窗<wbr>與<wbr>標籤<wbr>頁</h3><ul><li><b>在一個視窗中並排兩個檔案夾</b>：將標籤頁拖到檔案區域的邊緣，或使用位址列旁的按鈕。</li><li>標籤頁旁的小圓圈會顯示拷貝進度。按一下即可查看更多資訊。</li><li>設定視窗一律會符合螢幕大小。</li></ul><h3>更<wbr>小巧<wbr>的 App</h3><p><b>並非人人都需要的部分，只會在你第一次使用時下載。</b> 你可以在「設定」▸「元件」中查看和移除。</p><h3>修正</h3><ul><li>更能穩定找到透過 Wi‑Fi 連接的 iPhone，恢復連線後也會載入其中的照片。</li><li>從封存檔取出數千個檔案時，App 不會再結束。</li></ul></div></article>
+</section>
+</main>
+
+<footer>
+  <div class="foot"><p class="foot-brand"><svg viewBox="184 280 656 454" width="46" height="32" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p>
+    <nav><a href="../">Shelver 網站</a><a href="./" aria-current="page">更動列表</a><a href="https://github.com/dancheskus/Shelver/issues">意見與問題</a></nav>
+    <p class="foot-note">Shelver 是獨立的 App，與 Apple 和 Microsoft 無關。</p></div>
+</footer>
+<script src="../../langs.js?0e196f3b"></script>
+</body>
+</html>

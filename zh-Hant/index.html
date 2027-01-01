@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelver：功能比 Finder 更多的 Mac 檔案管理程式</title>
+<meta name="description" content="可取代 Finder 的免費 Mac 檔案管理程式：標籤頁、並排檔案夾、桌面區域、視窗排列、伺服器、NTFS 磁碟，還能將音樂、電影和書籍傳送到 iPhone。">
+<meta name="theme-color" content="#1054D6">
+<link rel="canonical" href="https://getshelver.com/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://getshelver.com/">
+<link rel="alternate" hreflang="ru" href="https://getshelver.com/ru/">
+<link rel="alternate" hreflang="de" href="https://getshelver.com/de/">
+<link rel="alternate" hreflang="es" href="https://getshelver.com/es/">
+<link rel="alternate" hreflang="fr" href="https://getshelver.com/fr/">
+<link rel="alternate" hreflang="it" href="https://getshelver.com/it/">
+<link rel="alternate" hreflang="pl" href="https://getshelver.com/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://getshelver.com/pt-BR/">
+<link rel="alternate" hreflang="uk" href="https://getshelver.com/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://getshelver.com/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://getshelver.com/zh-Hant/">
+<link rel="alternate" hreflang="ja" href="https://getshelver.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://getshelver.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://getshelver.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelver：功能比 Finder 更多的 Mac 檔案管理程式">
+<meta property="og:description" content="可取代 Finder 的免費 Mac 檔案管理程式：標籤頁、並排檔案夾、桌面區域、視窗排列、伺服器、NTFS 磁碟，還能將音樂、電影和書籍傳送到 iPhone。">
+<meta property="og:url" content="https://getshelver.com/zh-Hant/">
+<meta property="og:image" content="https://getshelver.com/og-zh-Hant.png">
+<meta property="og:site_name" content="Shelver">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image:alt" content="Shelver：功能比 Finder 更多的 Mac 檔案管理程式">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shelver","description":"可取代 Finder 的免費 Mac 檔案管理程式：標籤頁、並排檔案夾、桌面區域、視窗排列、伺服器、NTFS 磁碟，還能將音樂、電影和書籍傳送到 iPhone。","url":"https://getshelver.com/zh-Hant/","image":"https://getshelver.com/og-zh-Hant.png","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26","processorRequirements":"Apple silicon","inLanguage":["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"],"downloadUrl":"https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg","isAccessibleForFree":true,"sameAs":"https://github.com/dancheskus/Shelver","releaseNotes":"https://getshelver.com/zh-Hant/changes/","featureList":["用 Shelver 取代 Finder","由你自訂的右鍵選單","NTFS 磁碟","透過 SSH 連接伺服器","音樂、電影和書籍，直接傳到 iPhone","批次重新命名檔案","七種顯示方式","每個視窗各就各位","智慧搜尋","像檔案夾一樣打開封存檔","可以暫停的拷貝","音樂封面"],"softwareVersion":"0.9.73","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?0e196f3b">
+<script>
+// First visit: the browser's language, as Shelver itself does. A choice made here is kept.
+(function () {
+  var langs = ["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"], saved = null, own = navigator.language
+  own = /^zh/i.test(own) ? (/hant|tw|hk|mo/i.test(own) ? 'zh-Hant' : 'zh-Hans') : /^pt/i.test(own) ? 'pt-BR' : own.toLowerCase()
+  try { saved = localStorage.getItem('lang') } catch (e) {}
+  var want = langs.indexOf(saved) >= 0 ? saved : langs.filter(function (l) { return own === l || own.split('-')[0] === l })[0] || 'en'
+  if (location.protocol !== 'file:' && 'zh-Hant' === 'en' && want !== 'en') location.replace('../' + want + '/' + location.hash)
+  document.documentElement.classList.add('js')
+})()
+</script>
+</head>
+<body>
+<a class="skip" href="#finder">跳至內容</a>
+
+<header class="bar">
+  <div class="bar-right">
+    <details class="langs"><summary aria-label="語言: 繁體中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>繁體中文<svg class="langs-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li><li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></a></li></ul></details>
+    <a class="btn btn-small" href="#get">下載</a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="stage">
+  <div class="pin" id="pin">
+    <div class="captions">
+      <div class="cap cap-hero"><p class="brand"><svg viewBox="184 280 656 454" width="69" height="48" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p><h1>把 Finder 換成<wbr>更好<wbr>的<wbr>選擇</h1><p>讓處理檔案真正得心應手，讓桌面井然有序，還有許多 Finder 沒有的實用功能。</p><p class="row"><a class="btn dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">下載 Mac 版</a><button type="button" class="btn send" hidden>將連結傳送到 Mac</button></p><p class="note">免費 · Apple 晶片 · macOS 26 或以上版本</p></div>
+    </div>
+    <a class="more-below" id="below" href="#finder"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>向下捲動</a>
+  </div>
+</section>
+
+<section id="finder" class="sec fin-sec">
+  <div class="fin-top"><div class="text"><h2>用 Shelver 取代 Finder</h2><p>只要開啟一個開關。改變主意了？結束 Shelver，Finder 就會回到原位。</p></div><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="desktop" aria-hidden="true"></div><figcaption><h3>桌面</h3><p>開啟一個開關，圖像就會歸入各個區域。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="dock" aria-hidden="true"></div><figcaption><h3>Dock 中的 Finder</h3><p>按一下就會打開 Shelver。可在設定中開啟。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="ntfs" aria-hidden="true"></div><figcaption><h3>NTFS 磁碟</h3><p>macOS 只能讀取，Shelver 還能寫入。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="server" aria-hidden="true"></div><figcaption><h3>透過 SSH 連接<wbr>伺服器</h3><p>伺服器上的檔案夾，用起來就像一般檔案夾。</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="menu" class="sec menu-sec">
+  <div class="text"><h2>由你<wbr>自訂<wbr>的<wbr>右鍵<wbr>選單</h2><p>選單會依檔案調整，你還能加入自己的 App。</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="menu" aria-hidden="true"></div>
+</section>
+
+<section id="media" class="sec menu-sec media-sec">
+  <div class="text"><h2>音樂、<wbr>電影<wbr>和<wbr>書籍，<wbr>直接<wbr>傳到 iPhone</h2><p>透過連接線或 Wi‑Fi，將檔案拖到側邊欄中的 iPhone。iPhone 無法打開的格式，Shelver 會自動轉換。</p><p class="note">加入你自己的免費金鑰，Shelver 就能在 TMDB 中尋找電影海報。</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="iphone" aria-hidden="true"></div>
+</section>
+
+<section id="rename" class="sec menu-sec ren-sec">
+  <div class="text"><h2 class="long">批次<wbr>重新<wbr>命名<wbr>檔案</h2><p>更改之前，就能看到所有新名稱。</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="rename" aria-hidden="true"></div>
+</section>
+
+<section id="more" class="sec more-sec">
+  <div class="fin-top"><h2>Shelver 的<wbr>其他<wbr>功能</h2><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="views" aria-hidden="true"></div><figcaption><h3>七種<wbr>顯示<wbr>方式</h3><p>按住 ⌘ 並轉動滾輪：從列表到大型預覽。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="snap" aria-hidden="true"></div><figcaption><h3>每個<wbr>視窗<wbr>各就各位</h3><p>使用 ⌃⌥ 和方向鍵，排列任何 App 的視窗。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="search" aria-hidden="true"></div><figcaption><h3>智慧<wbr>搜尋</h3><p>在同一行中依名稱、種類、大小和日期搜尋。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="archive" aria-hidden="true"></div><figcaption><h3>像<wbr>檔案夾<wbr>一樣<wbr>打<wbr>開封<wbr>存檔</h3><p>查看其中的內容，只取出你需要的檔案。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="copying" aria-hidden="true"></div><figcaption><h3>可以<wbr>暫停<wbr>的<wbr>拷貝</h3><p>隨時查看速度和剩餘時間。</p></figcaption></figure>
+    <figure><div class="clip" data-clip="music" aria-hidden="true"></div><figcaption><h3>音樂<wbr>封面</h3><p>Shelver 會找到專輯並填入所有資訊。</p></figcaption></figure>
+  </div>
+  <p class="also">還有更多功能：每日桌面快照、Finder 或 Windows 按鍵、含密碼的 ZIP 和 7z 封存檔、適用於所有操作的 ⌘Z，以及用 iPhone 當掃描器。</p>
+</section>
+
+<section id="questions" class="sec faq-sec">
+  <h2>重點<wbr>問答</h2>
+  <div class="faq"><div><h3>Shelver 是<wbr>什麼？</h3><p>Shelver 是免費的 Mac 檔案管理程式。它提供標籤頁、位址列、並排檔案夾、具有過濾條件的搜尋，以及批次重新命名。它還能整理桌面、排列視窗、透過 SSH 打開伺服器，並將檔案傳送到 iPhone。</p></div><div><h3>Shelver 可以<wbr>取代 Finder 嗎？</h3><p>可以。開啟一個開關後，其他 App 就會在 Shelver 中顯示檔案，桌面也會有區域功能。Finder 仍會留在系統中：結束 Shelver，它就會回到原位。</p></div><div><h3>如何<wbr>在 Mac 上<wbr>將<wbr>檔案<wbr>寫入 NTFS 磁碟？</h3><p>macOS 本身只能讀取 NTFS 磁碟。Shelver 還能寫入，不需要另外安裝驅動程式。它也能將磁碟格式化為 NTFS、exFAT 和 FAT32。</p></div><div><h3>如何<wbr>將 MKV 電影、<wbr>FLAC 音樂<wbr>或 FB2 書籍<wbr>傳到 iPhone？</h3><p>透過連接線或 Wi‑Fi 連接 iPhone，然後在 Shelver 側邊欄中將檔案拖到 iPhone 上。Shelver 會轉換檔案，並放入 TV、「音樂」或「書籍」。</p></div><div><h3>Shelver 有<wbr>哪些<wbr>鍵盤<wbr>快速<wbr>鍵？</h3><p>除了 Finder 中熟悉的快速鍵，還有自己的快速鍵：⌘X 可剪下檔案，⌘L 可前往位址列，⌘\ 可在旁邊打開第二個檔案夾。如果你習慣使用 Windows，可在設定中切換到 Windows 按鍵組合：F2 可重新命名，Return 可打開。其他快速鍵的表格也在那裡。</p></div><div><h3>使用 Shelver 需要<wbr>什麼？<wbr>費用<wbr>是<wbr>多少？</h3><p>Shelver 目前為測試版，測試期間完全免費，也不需要註冊。測試結束後，取代 Finder、標籤頁、搜尋、封存檔、桌面區域、視窗排列和寫入 NTFS 磁碟仍會免費。傳送到 iPhone、透過 SSH 打開檔案夾、批次重新命名和其他一些功能將納入付費方案 Plus。需要配備 Apple 晶片的 Mac 和 macOS 26 或以上版本。</p></div></div>
+</section>
+
+<section id="get" class="sec get-sec">
+  <div class="get-top">
+    <h2>讓<wbr>檔案<wbr>井然有序</h2>
+    <button type="button" class="shelf" id="shelf" aria-label="將檔案散開，再放回架上"></button>
+    <a class="btn btn-big dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">下載 Mac 版</a><button type="button" class="btn btn-big send" hidden>將連結傳送到 Mac</button>
+    <p>Shelver 目前為測試版，測試期間完全免費。測試結束後，取代 Finder、標籤頁、搜尋、封存檔、桌面區域、視窗排列和寫入 NTFS 磁碟仍會免費。傳送到 iPhone、透過 SSH 打開檔案夾、批次重新命名和其他一些功能將納入付費方案 Plus。需要配備 Apple 晶片的 Mac 和 macOS 26 或以上版本。 <span id="ver">版本 0.9.73，8 MB.</span></p>
+  </div>
+  <div class="fin-top steps-top"><h3>三<wbr>步驟<wbr>完成<wbr>安裝</h3><button type="button" class="f-btn clips-btn"></button></div>
+  <ol class="steps">
+    <li><div class="clip" data-clip="install" aria-hidden="true"></div><h4>移到「應用程式」</h4><p>打開下載的 DMG 檔案，在視窗中將 Shelver 拖到 Applications 檔案夾上。</p></li>
+    <li><div class="clip" data-clip="allow" aria-hidden="true"></div><h4>打開</h4><p>按兩下 Shelver，然後按一下「打開」：對於任何從網際網路下載的 App，macOS 都會詢問一次。Apple 已檢查 Shelver 是否含有惡意軟體。</p></li>
+    <li><div class="clip" data-clip="setup" aria-hidden="true"></div><h4>依喜好設定</h4><p>輔助程式會協助你設定權限、按鍵和桌面。之後，Shelver 會自動更新。</p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="foot"><p class="foot-brand"><svg viewBox="184 280 656 454" width="46" height="32" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p>
+    <nav><a href="changes/">更動列表</a><a href="https://github.com/dancheskus/Shelver/issues">意見與問題</a></nav>
+    <p class="foot-note">Shelver 是獨立的 App，與 Apple 和 Microsoft 無關。</p></div>
+</footer>
+<script>window.T = {"iphone":{"says":["FLAC 可在「音樂」中播放","MKV 可在 TV 中打開","FB2 可在「書籍」中閱讀","附有封面和正確的標題"]},"rename":{"name":"新名稱","numbering":"編號","nums":["無","在開頭","在結尾"],"before":"原名稱","after":"新名稱","to":"里斯本","same":"名稱不變","go":"重新命名 100 個項目","says":["為所有檔案輸入一個名稱","改變主意？隨時都能更改","一百個檔案，一按完成"]},"small":{"query":["種類:影像"," 大小:>10MB"],"copying":"正在拷貝 240 個項目","paused":"已暫停","speed":"480 MB/秒","find":"在網路上尋找","song":"標題","artist":"藝人","album":"專輯","was":"音軌03"},"menu":{"top":["剪下","拷貝","重新命名","分享","刪除"],"open":"打開","tab":"以新標籤頁打開","openWith":"打開檔案的應用程式","openIn":"在{n}中打開","right":"向右旋轉","left":"向左旋轉","wall":"設定桌面圖片","path":"拷貝路徑","compress":"壓縮成","tags":"標籤⋯","customize":"自訂檔案夾⋯","uninstall":"解除安裝App⋯","properties":"取得資訊","folder":"假期","photo":"燈塔.jpg","app":"播放器","note":"點子.md","ask":"要刪除「播放器」及其檔案嗎？","parts":[["App","214 MB"],["設定","1 MB"],["快取資料","1.3 GB"],["資料","86 MB"]],"remove":"刪除","apps":"應用程式","inMenu":"在選單中","says":["按一下即可為檔案夾上色","將照片轉到正確方向","將App連同檔案完整移除","將你的App加入選單"]},"clips":{"use":"使用Shelver取代Finder","connectTo":"連接伺服器","connect":"連接","play":"播放短片","pause":"暫停短片","apps":"應用程式","fromWeb":"從網際網路下載","open":"打開","next":"下一步","pages":["歡迎使用Shelver","檔案取用權限","按鍵","區域","設定完成！"]},"film":{"about":"Shelver 短片：組合側邊欄；在位址列中按一下檔案夾即可打開，按箭頭則會列出其他檔案夾；將電影傳送到 iPhone；將視窗分成兩個檔案夾；使用 ⌘X 剪下檔案，再貼到另一個檔案夾；輸入密碼打開 RAR 封存檔；以及用泡泡顯示佔用磁碟空間的項目。","shots":["由你組合的側邊欄","電影直接傳到 iPhone","一個視窗，兩個檔案夾","路徑中的每個檔案夾都是按鈕","像剪下文字一樣剪下檔案","含密碼的 RAR 也能解壓縮","看看是什麼佔用了空間","按「›」列出更多檔案夾","貼上，檔案就會搬過來"],"play":"播放短片","pause":"暫停短片","desktop":"桌面","downloads":"下載項目","documents":"文件","movies":"影片","trash":"垃圾桶","favorites":"喜好項目","places":"位置","mac":"這台Mac","disk":"NTFS磁碟","server":"伺服器","storage":"還有41 GB可用，共128 GB","tabs":["一般","檔案","照片","媒體"],"clips":["里斯本.mov","第一次走路.mov"],"zones":["工作","照片和影片","下載項目"],"users":"使用者","rar":"照片","extract":["解壓縮","解壓縮至「{n}」","解壓縮至⋯"],"ask":"輸入「{n}」的密碼","locked":"封存檔受密碼保護。","cancel":"取消","open":"打開","space":"空間分析 — Macintosh HD","apps":"應用程式","other":"其他","none":"未選擇任何項目","picked":"已選取：1 · {s}","review":"檢查並移除⋯"},"gb":"GB","mb":"MB","kb":"KB","dec":".","version":"版本 {v}，{s}","files":["工作","里斯本之旅","音樂","生日.mov","螢幕錄影.mov","夕陽.jpg","山景.png","貓咪.jpg","海灘.heic","合約.pdf","車票.pdf","預算.xlsx","筆記.txt","報告.docx","照片.zip","字體.7z","試聽.mp3","備份.iso"],"media":{"apps":["音樂","TV","書籍"],"items":[["03 - Paper Boats.flac","Paper Boats","The Lanterns","FLAC 會轉換為 Apple Lossless：聲音不變，「音樂」也能播放。"],["Harbour","Harbour","專輯，9 首歌曲","歌曲檔案夾會以一張專輯傳送。你可以事先修正標題和封面。"],["Metropolis.1927.1080p.mkv","大都會","1927，劇情片","MKV 會轉換為 TV 可以打開的視訊，並保留音軌和文字字幕。"],["Harbour.Lights.S01E02.mkv","Harbour Lights","第1季，第2集","名稱中有 S01E02 就夠了：單集會自動歸入所屬影集。"],["kashtanka.fb2","卡什坦卡","安東・契訶夫","FB2、MOBI、DOCX 和 TXT 會轉換為「書籍」可以閱讀的 EPUB。"],["金銀島","金銀島","有聲書","MP3 檔案夾會變成一本包含章節的有聲書。"]]}}; T.lang = 'zh-Hant'</script>
+<script src="../langs.js?0e196f3b"></script>
+<script src="../film.js?0e196f3b"></script>
+<script src="../clips.js?0e196f3b"></script>
+<script src="../app.js?0e196f3b"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelver: Finder보다 더 많은 일을 하는 Mac용 파일 관리자</title>
+<meta name="description" content="Finder를 대신할 수 있는 무료 Mac용 파일 관리자. 탭, 나란히 보는 두 폴더, 데스크탑 구역, 윈도우 배치, 서버, NTFS 디스크, iPhone으로 음악·영화·책 보내기를 지원합니다.">
+<meta name="theme-color" content="#1054D6">
+<link rel="canonical" href="https://getshelver.com/ko/">
+<link rel="alternate" hreflang="en" href="https://getshelver.com/">
+<link rel="alternate" hreflang="ru" href="https://getshelver.com/ru/">
+<link rel="alternate" hreflang="de" href="https://getshelver.com/de/">
+<link rel="alternate" hreflang="es" href="https://getshelver.com/es/">
+<link rel="alternate" hreflang="fr" href="https://getshelver.com/fr/">
+<link rel="alternate" hreflang="it" href="https://getshelver.com/it/">
+<link rel="alternate" hreflang="pl" href="https://getshelver.com/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://getshelver.com/pt-BR/">
+<link rel="alternate" hreflang="uk" href="https://getshelver.com/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://getshelver.com/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://getshelver.com/zh-Hant/">
+<link rel="alternate" hreflang="ja" href="https://getshelver.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://getshelver.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://getshelver.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelver: Finder보다 더 많은 일을 하는 Mac용 파일 관리자">
+<meta property="og:description" content="Finder를 대신할 수 있는 무료 Mac용 파일 관리자. 탭, 나란히 보는 두 폴더, 데스크탑 구역, 윈도우 배치, 서버, NTFS 디스크, iPhone으로 음악·영화·책 보내기를 지원합니다.">
+<meta property="og:url" content="https://getshelver.com/ko/">
+<meta property="og:image" content="https://getshelver.com/og-ko.png">
+<meta property="og:site_name" content="Shelver">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image:alt" content="Shelver: Finder보다 더 많은 일을 하는 Mac용 파일 관리자">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shelver","description":"Finder를 대신할 수 있는 무료 Mac용 파일 관리자. 탭, 나란히 보는 두 폴더, 데스크탑 구역, 윈도우 배치, 서버, NTFS 디스크, iPhone으로 음악·영화·책 보내기를 지원합니다.","url":"https://getshelver.com/ko/","image":"https://getshelver.com/og-ko.png","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26","processorRequirements":"Apple silicon","inLanguage":["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"],"downloadUrl":"https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg","isAccessibleForFree":true,"sameAs":"https://github.com/dancheskus/Shelver","releaseNotes":"https://getshelver.com/ko/changes/","featureList":["Finder 대신 Shelver","내 마음대로 꾸미는 상황별 메뉴","NTFS 디스크","SSH 서버","음악, 영화, 책을 바로 iPhone으로","파일 이름을 한꺼번에 변경하세요","일곱 가지 보기","모든 윈도우를 제자리에","똑똑한 검색","폴더처럼 열리는 아카이브","일시 정지할 수 있는 복사","음악에 표지를"],"softwareVersion":"0.9.73","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?0e196f3b">
+<script>
+// First visit: the browser's language, as Shelver itself does. A choice made here is kept.
+(function () {
+  var langs = ["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"], saved = null, own = navigator.language
+  own = /^zh/i.test(own) ? (/hant|tw|hk|mo/i.test(own) ? 'zh-Hant' : 'zh-Hans') : /^pt/i.test(own) ? 'pt-BR' : own.toLowerCase()
+  try { saved = localStorage.getItem('lang') } catch (e) {}
+  var want = langs.indexOf(saved) >= 0 ? saved : langs.filter(function (l) { return own === l || own.split('-')[0] === l })[0] || 'en'
+  if (location.protocol !== 'file:' && 'ko' === 'en' && want !== 'en') location.replace('../' + want + '/' + location.hash)
+  document.documentElement.classList.add('js')
+})()
+</script>
+</head>
+<body>
+<a class="skip" href="#finder">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <div class="bar-right">
+    <details class="langs"><summary aria-label="언어: 한국어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>한국어<svg class="langs-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li><li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko" aria-current="true">한국어<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li></ul></details>
+    <a class="btn btn-small" href="#get">다운로드</a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="stage">
+  <div class="pin" id="pin">
+    <div class="captions">
+      <div class="cap cap-hero"><p class="brand"><svg viewBox="184 280 656 454" width="69" height="48" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p><h1>Finder를 더 나은 것으로 바꾸세요</h1><p>파일을 정말 편하게 다루세요. 데스크탑을 깔끔하게 정리하세요. Finder에는 없는 유용한 기능도 가득합니다.</p><p class="row"><a class="btn dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">Mac용 다운로드</a><button type="button" class="btn send" hidden>Mac으로 링크 보내기</button></p><p class="note">무료 · Apple Silicon · macOS 26 이상</p></div>
+    </div>
+    <a class="more-below" id="below" href="#finder"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>아래로 스크롤</a>
+  </div>
+</section>
+
+<section id="finder" class="sec fin-sec">
+  <div class="fin-top"><div class="text"><h2>Finder 대신 Shelver</h2><p>스위치 하나만 켜면 됩니다. 마음이 바뀌었나요? Shelver를 종료하면 Finder가 제자리로 돌아옵니다.</p></div><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="desktop" aria-hidden="true"></div><figcaption><h3>데스크탑</h3><p>스위치 하나로 아이콘이 구역별로 모입니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="dock" aria-hidden="true"></div><figcaption><h3>Dock의 Finder</h3><p>클릭하면 Shelver가 열립니다. 설정에서 켤 수 있습니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="ntfs" aria-hidden="true"></div><figcaption><h3>NTFS 디스크</h3><p>macOS는 읽기만 하지만 Shelver는 쓰기도 합니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="server" aria-hidden="true"></div><figcaption><h3>SSH 서버</h3><p>서버의 폴더도 일반 폴더처럼 열고 사용할 수 있습니다.</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="menu" class="sec menu-sec">
+  <div class="text"><h2>내 마음대로 꾸미는 상황별 메뉴</h2><p>메뉴는 파일에 맞게 바뀌고, 원하는 앱도 추가할 수 있습니다.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="menu" aria-hidden="true"></div>
+</section>
+
+<section id="media" class="sec menu-sec media-sec">
+  <div class="text"><h2>음악, 영화, 책을 바로 iPhone으로</h2><p>케이블이나 Wi‑Fi로 연결하고 사이드바의 iPhone에 파일을 드래그하세요. iPhone에서 열 수 없는 파일은 Shelver가 알아서 변환합니다.</p><p class="note">무료 TMDB 키를 추가하면 Shelver가 TMDB에서 영화 포스터를 찾아 줍니다.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="iphone" aria-hidden="true"></div>
+</section>
+
+<section id="rename" class="sec menu-sec ren-sec">
+  <div class="text"><h2 class="long">파일 이름을 한꺼번에 변경하세요</h2><p>무엇이든 바뀌기 전에 새로운 이름을 모두 미리 볼 수 있습니다.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="rename" aria-hidden="true"></div>
+</section>
+
+<section id="more" class="sec more-sec">
+  <div class="fin-top"><h2>Shelver의 다른 기능</h2><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="views" aria-hidden="true"></div><figcaption><h3>일곱 가지 보기</h3><p>⌘를 누른 채 휠을 돌리면 목록에서 큰 미리보기까지 바뀝니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="snap" aria-hidden="true"></div><figcaption><h3>모든 윈도우를 제자리에</h3><p>⌃⌥와 화살표로 어떤 앱의 윈도우든 배치합니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="search" aria-hidden="true"></div><figcaption><h3>똑똑한 검색</h3><p>이름, 종류, 크기, 날짜를 한 줄로 검색합니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="archive" aria-hidden="true"></div><figcaption><h3>폴더처럼 열리는 아카이브</h3><p>안을 살펴보고 필요한 파일만 꺼내세요.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="copying" aria-hidden="true"></div><figcaption><h3>일시 정지할 수 있는 복사</h3><p>속도와 남은 시간이 보입니다.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="music" aria-hidden="true"></div><figcaption><h3>음악에 표지를</h3><p>Shelver가 앨범을 찾아 모든 정보를 채웁니다.</p></figcaption></figure>
+  </div>
+  <p class="also">이 밖에도 매일 저장되는 데스크탑 스냅샷, Finder 또는 Windows 방식의 키, 암호로 보호된 ZIP 및 7z 아카이브, 모든 작업에 통하는 ⌘Z, 스캐너로 쓰는 iPhone이 있습니다.</p>
+</section>
+
+<section id="questions" class="sec faq-sec">
+  <h2>자주 묻는 질문</h2>
+  <div class="faq"><div><h3>Shelver는 무엇인가요?</h3><p>Shelver는 무료 Mac용 파일 관리자입니다. 탭, 주소 막대, 나란히 보는 두 폴더, 필터가 있는 검색, 일괄 이름 변경을 지원합니다. 또한 데스크탑을 정리하고, 윈도우를 배치하고, SSH로 서버를 열고, iPhone으로 파일을 보냅니다.</p></div><div><h3>Shelver가 Finder를 대신할 수 있나요?</h3><p>네. 스위치 하나를 켜면 다른 앱이 Shelver에서 파일을 보여 주고 데스크탑에 구역이 생깁니다. Finder는 시스템에 그대로 있으며, Shelver를 종료하면 제자리로 돌아옵니다.</p></div><div><h3>Mac에서 NTFS 디스크에 파일을 쓰려면 어떻게 하나요?</h3><p>macOS 자체는 NTFS 디스크를 읽기만 합니다. Shelver는 쓰기도 할 수 있으며 별도의 드라이버가 필요 없습니다. 디스크를 NTFS, exFAT 및 FAT32로 포맷할 수도 있습니다.</p></div><div><h3>MKV 영화, FLAC 음악, FB2 책을 iPhone으로 옮기려면 어떻게 하나요?</h3><p>iPhone을 케이블이나 Wi‑Fi로 연결하고 Shelver 사이드바의 iPhone에 파일을 드래그하세요. Shelver가 파일을 변환해 TV, ‘음악’ 또는 ‘도서’에 넣어 줍니다.</p></div><div><h3>Shelver에는 어떤 키보드 단축키가 있나요?</h3><p>Finder에서 익숙한 단축키와 Shelver만의 단축키가 있습니다. ⌘X는 파일을 오려두고, ⌘L은 주소 막대로 이동하고, ⌘\는 두 번째 폴더를 나란히 엽니다. Windows에 익숙하다면 설정에서 Windows 방식의 키를 켜세요. F2로 이름을 변경하고 Return으로 엽니다. 나머지 단축키 표도 설정에 있습니다.</p></div><div><h3>Shelver를 사용하려면 무엇이 필요하고 가격은 얼마인가요?</h3><p>Shelver는 현재 베타이며, 베타 기간에는 가입 없이 모든 기능이 무료입니다. 베타가 끝난 후에도 Finder 대체, 탭, 검색, 아카이브, 데스크탑 구역, 윈도우 배치, NTFS 디스크 쓰기는 계속 무료입니다. iPhone으로 보내기, SSH 폴더, 일괄 이름 변경과 그 밖의 몇 가지 기능은 유료 플랜 Plus에 포함됩니다. Apple Silicon이 탑재된 Mac과 macOS 26 이상이 필요합니다.</p></div></div>
+</section>
+
+<section id="get" class="sec get-sec">
+  <div class="get-top">
+    <h2>파일을 깔끔하게 정리하세요</h2>
+    <button type="button" class="shelf" id="shelf" aria-label="파일을 흩트렸다가 다시 선반에 올리기"></button>
+    <a class="btn btn-big dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">Mac용 다운로드</a><button type="button" class="btn btn-big send" hidden>Mac으로 링크 보내기</button>
+    <p>Shelver는 베타이며, 베타 기간에는 모든 기능이 무료입니다. 이후에도 Finder 대체, 탭, 검색, 아카이브, 데스크탑 구역, 윈도우 배치, NTFS 디스크 쓰기는 계속 무료입니다. iPhone으로 보내기, SSH 폴더, 일괄 이름 변경과 그 밖의 몇 가지 기능은 유료 플랜 Plus에 포함됩니다. Apple Silicon이 탑재된 Mac과 macOS 26 이상이 필요합니다. <span id="ver">버전 0.9.73, 8 MB.</span></p>
+  </div>
+  <div class="fin-top steps-top"><h3>세 단계로 설치하기</h3><button type="button" class="f-btn clips-btn"></button></div>
+  <ol class="steps">
+    <li><div class="clip" data-clip="install" aria-hidden="true"></div><h4>‘응용 프로그램’으로 옮기기</h4><p>다운로드한 DMG 파일을 열고, 열린 윈도우에서 Shelver를 Applications 폴더로 드래그하세요.</p></li>
+    <li><div class="clip" data-clip="allow" aria-hidden="true"></div><h4>열기</h4><p>Shelver를 이중 클릭하고 ‘열기’를 클릭하세요. macOS는 인터넷에서 받은 모든 앱에 대해 한 번 이렇게 묻습니다. Apple이 Shelver에 악성 코드가 있는지 확인했습니다.</p></li>
+    <li><div class="clip" data-clip="setup" aria-hidden="true"></div><h4>나에게 맞게 설정하기</h4><p>설정 지원이 접근 권한, 키, 데스크탑 설정을 도와줍니다. 이후에는 Shelver가 스스로 업데이트합니다.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="foot"><p class="foot-brand"><svg viewBox="184 280 656 454" width="46" height="32" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p>
+    <nav><a href="changes/">변경 사항 목록</a><a href="https://github.com/dancheskus/Shelver/issues">아이디어 및 문제</a></nav>
+    <p class="foot-note">Shelver는 독립적인 앱이며 Apple 및 Microsoft와 관련이 없습니다.</p></div>
+</footer>
+<script>window.T = {"iphone":{"says":["FLAC은 ‘음악’에서 재생","MKV는 TV에서 열기","FB2는 ‘도서’에서 읽기","표지와 제대로 된 제목까지"]},"rename":{"name":"새로운 이름","numbering":"번호 매기기","nums":["없음","앞에","뒤에"],"before":"이전","after":"이후","to":"리스본","same":"변경 없음","go":"100개 항목 이름 변경","says":["모두에 쓸 이름 하나만 입력","마음이 바뀌면 바로 수정","클릭 한 번에 파일 백 개"]},"small":{"query":["종류:이미지"," 크기:>10MB"],"copying":"240개 항목 복사 중","paused":"일시 정지됨","speed":"480MB/초","find":"온라인에서 찾기","song":"제목","artist":"아티스트","album":"앨범","was":"트랙 03"},"menu":{"top":["오려두기","복사","이름 변경","공유","삭제"],"open":"열기","tab":"새로운 탭에서 열기","openWith":"다음으로 열기","openIn":"{n}에서 열기","right":"오른쪽으로 회전","left":"왼쪽으로 회전","wall":"데스크탑 사진으로 설정","path":"경로 복사","compress":"다음으로 압축","tags":"태그…","customize":"폴더 사용자화…","uninstall":"앱 제거…","properties":"속성","folder":"휴가","photo":"등대.jpg","app":"플레이어","note":"아이디어.md","ask":"‘플레이어’를 관련 파일과 함께 삭제하시겠습니까?","parts":[["앱","214MB"],["설정","1MB"],["캐시","1.3GB"],["데이터","86MB"]],"remove":"삭제","apps":"응용 프로그램","inMenu":"메뉴에 표시","says":["클릭 한 번으로 폴더에 색을","사진을 바른 방향으로 회전","앱을 남김없이 삭제","메뉴에 내 앱 추가"]},"clips":{"use":"Finder 대신 Shelver 사용","connectTo":"서버에 연결","connect":"연결","play":"영상 재생","pause":"영상 일시 정지","apps":"응용 프로그램","fromWeb":"인터넷에서 다운로드함","open":"열기","next":"다음","pages":["Shelver 시작하기","파일 접근","키","구역","완료되었습니다!"]},"film":{"about":"Shelver를 소개하는 짧은 영상: 사이드바가 구성되고, 주소 막대의 폴더를 클릭하면 그 폴더가 열리고 화살표를 클릭하면 다른 폴더 목록이 표시됩니다. 영화가 iPhone으로 전송되고, 윈도우가 두 폴더로 나뉘고, ⌘X로 오려둔 파일을 다른 폴더에 붙여넣습니다. RAR 아카이브가 암호로 열리고, 디스크를 차지하는 항목이 거품으로 표시됩니다.","shots":["내 마음대로 꾸미는 사이드바","영화를 바로 iPhone으로","한 윈도우에 두 폴더","경로의 폴더마다 버튼","텍스트처럼 파일 오려두기","암호 걸린 RAR도 풀기","공간을 차지하는 항목이 한눈에","‘›’를 누르면 폴더 목록","붙여넣으면 이동 완료"],"play":"영상 재생","pause":"영상 일시 정지","desktop":"데스크탑","downloads":"다운로드","documents":"문서","movies":"동영상","trash":"휴지통","favorites":"즐겨찾기","places":"위치","mac":"이 Mac","disk":"NTFS 디스크","server":"서버","storage":"128GB 중 41GB 사용 가능","tabs":["일반","파일","사진","미디어"],"clips":["리스본.mov","첫걸음마.mov"],"zones":["업무","사진 및 비디오","다운로드"],"users":"사용자","rar":"사진","extract":["압축 풀기","‘{n}’에 압축 풀기","다음 위치에 압축 풀기…"],"ask":"‘{n}’의 암호 입력","locked":"아카이브가 암호로 보호되어 있습니다.","cancel":"취소","open":"열기","space":"공간 분석 — Macintosh HD","apps":"응용 프로그램","other":"기타","none":"선택된 항목 없음","picked":"선택됨: 1 · {s}","review":"검토 후 삭제…"},"gb":"GB","mb":"MB","kb":"KB","dec":".","version":"버전 {v}, {s}","files":["업무","리스본","음악","생일파티.mov","화면 기록.mov","노을.jpg","산.png","고양이.jpg","해변.heic","계약서.pdf","항공권.pdf","예산.xlsx","메모.txt","보고서.docx","사진.zip","서체.7z","데모.mp3","백업.iso"],"media":{"apps":["음악","TV","도서"],"items":[["03 - Paper Boats.flac","Paper Boats","The Lanterns","FLAC은 Apple 무손실로 변환됩니다. 소리는 그대로이고 ‘음악’에서 재생됩니다."],["항구","항구","앨범, 9곡","노래 폴더는 앨범 하나로 전송됩니다. 제목과 표지는 미리 수정할 수 있습니다."],["Metropolis.1927.1080p.mkv","메트로폴리스","1927년, 드라마","MKV는 오디오 트랙과 텍스트 자막을 포함하여 TV에서 열 수 있는 비디오로 변환됩니다."],["Harbour.Lights.S01E02.mkv","Harbour Lights","시즌 1, 에피소드 2","이름에 S01E02만 있으면 에피소드가 해당 시리즈에 들어갑니다."],["kashtanka.fb2","카시탄카","안톤 체호프","FB2, MOBI, DOCX 및 TXT는 ‘도서’에서 읽을 수 있는 EPUB으로 변환됩니다."],["보물섬","보물섬","오디오북","MP3 폴더는 챕터가 있는 오디오북 하나로 만들어집니다."]]}}; T.lang = 'ko'</script>
+<script src="../langs.js?0e196f3b"></script>
+<script src="../film.js?0e196f3b"></script>
+<script src="../clips.js?0e196f3b"></script>
+<script src="../app.js?0e196f3b"></script>
+</body>
+</html>

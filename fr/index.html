@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shelver : un gestionnaire de fichiers pour Mac qui en fait plus que le Finder</title>
+<meta name="description" content="Un gestionnaire de fichiers gratuit pour Mac qui peut remplacer le Finder : onglets, deux dossiers côte à côte, zones sur le bureau, disposition des fenêtres, serveurs, disques NTFS, envoi de musique, de films et de livres vers l’iPhone.">
+<meta name="theme-color" content="#1054D6">
+<link rel="canonical" href="https://getshelver.com/fr/">
+<link rel="alternate" hreflang="en" href="https://getshelver.com/">
+<link rel="alternate" hreflang="ru" href="https://getshelver.com/ru/">
+<link rel="alternate" hreflang="de" href="https://getshelver.com/de/">
+<link rel="alternate" hreflang="es" href="https://getshelver.com/es/">
+<link rel="alternate" hreflang="fr" href="https://getshelver.com/fr/">
+<link rel="alternate" hreflang="it" href="https://getshelver.com/it/">
+<link rel="alternate" hreflang="pl" href="https://getshelver.com/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://getshelver.com/pt-BR/">
+<link rel="alternate" hreflang="uk" href="https://getshelver.com/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://getshelver.com/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://getshelver.com/zh-Hant/">
+<link rel="alternate" hreflang="ja" href="https://getshelver.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://getshelver.com/ko/">
+<link rel="alternate" hreflang="x-default" href="https://getshelver.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelver : un gestionnaire de fichiers pour Mac qui en fait plus que le Finder">
+<meta property="og:description" content="Un gestionnaire de fichiers gratuit pour Mac qui peut remplacer le Finder : onglets, deux dossiers côte à côte, zones sur le bureau, disposition des fenêtres, serveurs, disques NTFS, envoi de musique, de films et de livres vers l’iPhone.">
+<meta property="og:url" content="https://getshelver.com/fr/">
+<meta property="og:image" content="https://getshelver.com/og-fr.png">
+<meta property="og:site_name" content="Shelver">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image:alt" content="Shelver : un gestionnaire de fichiers pour Mac qui en fait plus que le Finder">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shelver","description":"Un gestionnaire de fichiers gratuit pour Mac qui peut remplacer le Finder : onglets, deux dossiers côte à côte, zones sur le bureau, disposition des fenêtres, serveurs, disques NTFS, envoi de musique, de films et de livres vers l’iPhone.","url":"https://getshelver.com/fr/","image":"https://getshelver.com/og-fr.png","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 26","processorRequirements":"Apple silicon","inLanguage":["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"],"downloadUrl":"https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg","isAccessibleForFree":true,"sameAs":"https://github.com/dancheskus/Shelver","releaseNotes":"https://getshelver.com/fr/changes/","featureList":["Shelver à la place du Finder","Un menu contextuel à votre goût","Disques NTFS","Serveurs via SSH","Musique, films et livres directement sur votre iPhone","Renommez vos fichiers par lots","Sept présentations","Chaque fenêtre à sa place","Recherche intelligente","Les archives s’ouvrent comme des dossiers","Des copies à mettre en pause","Des couvertures pour votre musique"],"softwareVersion":"0.9.73","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?0e196f3b">
+<script>
+// First visit: the browser's language, as Shelver itself does. A choice made here is kept.
+(function () {
+  var langs = ["en","ru","de","es","fr","it","pl","pt-BR","uk","zh-Hans","zh-Hant","ja","ko"], saved = null, own = navigator.language
+  own = /^zh/i.test(own) ? (/hant|tw|hk|mo/i.test(own) ? 'zh-Hant' : 'zh-Hans') : /^pt/i.test(own) ? 'pt-BR' : own.toLowerCase()
+  try { saved = localStorage.getItem('lang') } catch (e) {}
+  var want = langs.indexOf(saved) >= 0 ? saved : langs.filter(function (l) { return own === l || own.split('-')[0] === l })[0] || 'en'
+  if (location.protocol !== 'file:' && 'fr' === 'en' && want !== 'en') location.replace('../' + want + '/' + location.hash)
+  document.documentElement.classList.add('js')
+})()
+</script>
+</head>
+<body>
+<a class="skip" href="#finder">Aller au contenu</a>
+
+<header class="bar">
+  <div class="bar-right">
+    <details class="langs"><summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Français<svg class="langs-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></a></li><li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" hreflang="uk" data-lang="uk">Українська</a></li><li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li></ul></details>
+    <a class="btn btn-small" href="#get">Télécharger</a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="stage">
+  <div class="pin" id="pin">
+    <div class="captions">
+      <div class="cap cap-hero"><p class="brand"><svg viewBox="184 280 656 454" width="69" height="48" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p><h1>Remplacez le Finder par mieux</h1><p>Travaillez avec vos fichiers en tout confort. Mettez de l’ordre sur votre bureau. Et profitez d’une foule de fonctionnalités utiles absentes du Finder.</p><p class="row"><a class="btn dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">Télécharger pour Mac</a><button type="button" class="btn send" hidden>Envoyer le lien à votre Mac</button></p><p class="note">Gratuit · puce Apple · macOS 26 ou ultérieur</p></div>
+    </div>
+    <a class="more-below" id="below" href="#finder"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>Faites défiler</a>
+  </div>
+</section>
+
+<section id="finder" class="sec fin-sec">
+  <div class="fin-top"><div class="text"><h2>Shelver à la place du Finder</h2><p>Activez un seul interrupteur. Vous changez d’avis ? Quittez Shelver, et le Finder reprend sa place.</p></div><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="desktop" aria-hidden="true"></div><figcaption><h3>Le bureau</h3><p>Un interrupteur, et les icônes se rassemblent dans des zones.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="dock" aria-hidden="true"></div><figcaption><h3>Le Finder dans le Dock</h3><p>Un clic dessus ouvre Shelver. À activer dans les réglages.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="ntfs" aria-hidden="true"></div><figcaption><h3>Disques NTFS</h3><p>macOS peut seulement les lire. Shelver sait aussi y écrire.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="server" aria-hidden="true"></div><figcaption><h3>Serveurs via SSH</h3><p>Un dossier sur un serveur s’ouvre et fonctionne comme les autres.</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="menu" class="sec menu-sec">
+  <div class="text"><h2>Un menu contextuel à votre goût</h2><p>Il s’adapte au fichier, et vous y ajoutez vos propres apps.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="menu" aria-hidden="true"></div>
+</section>
+
+<section id="media" class="sec menu-sec media-sec">
+  <div class="text"><h2>Musique, films et livres directement sur votre iPhone</h2><p>Faites glisser les fichiers sur l’iPhone dans la barre latérale, par câble ou en Wi‑Fi. Shelver convertit lui-même ce que le téléphone ne peut pas ouvrir.</p><p class="note">Shelver trouve les affiches des films dans TMDB si vous ajoutez votre propre clé gratuite.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="iphone" aria-hidden="true"></div>
+</section>
+
+<section id="rename" class="sec menu-sec ren-sec">
+  <div class="text"><h2 class="long">Renommez vos fichiers par lots</h2><p>Vous voyez tous les nouveaux noms avant le moindre changement.</p><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clip" data-clip="rename" aria-hidden="true"></div>
+</section>
+
+<section id="more" class="sec more-sec">
+  <div class="fin-top"><h2>Ce que Shelver sait faire d’autre</h2><button type="button" class="f-btn clips-btn"></button></div>
+  <div class="clips">
+    <figure><div class="clip" data-clip="views" aria-hidden="true"></div><figcaption><h3>Sept présentations</h3><p>Maintenez ⌘ et tournez la molette : de la liste aux grands aperçus.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="snap" aria-hidden="true"></div><figcaption><h3>Chaque fenêtre à sa place</h3><p>⌃⌥ et les flèches disposent les fenêtres de n’importe quelle app.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="search" aria-hidden="true"></div><figcaption><h3>Recherche intelligente</h3><p>Par nom, type, taille et date, sur une seule ligne.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="archive" aria-hidden="true"></div><figcaption><h3>Les archives s’ouvrent comme des dossiers</h3><p>Regardez à l’intérieur et ne sortez que le fichier voulu.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="copying" aria-hidden="true"></div><figcaption><h3>Des copies à mettre en pause</h3><p>La vitesse et le temps restant sont affichés.</p></figcaption></figure>
+    <figure><div class="clip" data-clip="music" aria-hidden="true"></div><figcaption><h3>Des couvertures pour votre musique</h3><p>Shelver trouve l’album et remplit toutes les données.</p></figcaption></figure>
+  </div>
+  <p class="also">Et aussi : des instantanés quotidiens du bureau, les touches du Finder ou de Windows, des archives ZIP et 7z avec mot de passe, ⌘Z pour tout et l’iPhone en guise de scanner.</p>
+</section>
+
+<section id="questions" class="sec faq-sec">
+  <h2>L’essentiel en bref</h2>
+  <div class="faq"><div><h3>Qu’est-ce que Shelver ?</h3><p>Shelver est un gestionnaire de fichiers gratuit pour Mac. Il propose des onglets, une barre d’adresse, deux dossiers côte à côte, une recherche avec filtres et le renommage par lot. Il range aussi le bureau, dispose les fenêtres, ouvre des serveurs via SSH et envoie des fichiers vers l’iPhone.</p></div><div><h3>Shelver peut-il remplacer le Finder ?</h3><p>Oui. Une fois un seul interrupteur activé, les autres apps affichent leurs fichiers dans Shelver et le bureau reçoit des zones. Le Finder reste dans le système : quittez Shelver, et il reprend sa place.</p></div><div><h3>Comment écrire sur un disque NTFS avec un Mac ?</h3><p>macOS peut seulement lire les disques NTFS. Shelver sait aussi y écrire, sans pilote séparé à installer. Il formate également les disques en NTFS, exFAT et FAT32.</p></div><div><h3>Comment transférer un film MKV, de la musique FLAC ou un livre FB2 sur un iPhone ?</h3><p>Connectez l’iPhone par câble ou en Wi‑Fi et faites glisser le fichier dessus dans la barre latérale de Shelver. Shelver le convertit et le place dans TV, Musique ou Livres.</p></div><div><h3>Quels raccourcis clavier propose Shelver ?</h3><p>Ceux que vous connaissez du Finder, et les siens : ⌘X coupe les fichiers, ⌘L mène à la barre d’adresse, ⌘\ ouvre un second dossier à côté. Si vous avez l’habitude de Windows, activez son jeu de touches dans les réglages : F2 renomme, Entrée ouvre. Vous y trouverez aussi le tableau des autres raccourcis.</p></div><div><h3>Que faut-il pour utiliser Shelver et combien coûte-t-il ?</h3><p>Shelver est actuellement en bêta et, pendant toute sa durée, il est entièrement gratuit, sans inscription. Après la bêta, le remplacement du Finder, les onglets, la recherche, les archives, les zones du bureau, la disposition des fenêtres et l’écriture sur les disques NTFS resteront gratuits. L’envoi vers l’iPhone, les dossiers via SSH, le renommage par lot et quelques autres fonctionnalités feront partie de la formule payante Plus. Il faut un Mac avec puce Apple et macOS 26 ou ultérieur.</p></div></div>
+</section>
+
+<section id="get" class="sec get-sec">
+  <div class="get-top">
+    <h2>Mettez de l’ordre dans vos fichiers</h2>
+    <button type="button" class="shelf" id="shelf" aria-label="Éparpiller les fichiers et les remettre sur l’étagère"></button>
+    <a class="btn btn-big dl" href="https://github.com/dancheskus/Shelver/releases/download/v0.9.73/Shelver-0.9.73.dmg">Télécharger pour Mac</a><button type="button" class="btn btn-big send" hidden>Envoyer le lien à votre Mac</button>
+    <p>Shelver est en bêta et, pendant toute sa durée, il est entièrement gratuit. Ensuite, le remplacement du Finder, les onglets, la recherche, les archives, les zones du bureau, la disposition des fenêtres et l’écriture sur les disques NTFS resteront gratuits. L’envoi vers l’iPhone, les dossiers via SSH, le renommage par lot et quelques autres fonctionnalités feront partie de la formule payante Plus. Il faut un Mac avec puce Apple et macOS 26 ou ultérieur. <span id="ver">Version 0.9.73, 8 Mo.</span></p>
+  </div>
+  <div class="fin-top steps-top"><h3>Installation en trois étapes</h3><button type="button" class="f-btn clips-btn"></button></div>
+  <ol class="steps">
+    <li><div class="clip" data-clip="install" aria-hidden="true"></div><h4>Placez-le dans Applications</h4><p>Ouvrez le fichier DMG téléchargé et, dans sa fenêtre, faites glisser Shelver sur le dossier Applications.</p></li>
+    <li><div class="clip" data-clip="allow" aria-hidden="true"></div><h4>Ouvrez-le</h4><p>Double-cliquez sur Shelver, puis sur « Ouvrir » : macOS pose cette question une seule fois pour toute app venant d’Internet. Apple a vérifié que Shelver ne contient pas de logiciel malveillant.</p></li>
+    <li><div class="clip" data-clip="setup" aria-hidden="true"></div><h4>Adaptez-le à vos goûts</h4><p>Un assistant vous aide pour les accès, les touches et le bureau. Ensuite, Shelver se met à jour tout seul.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="foot"><p class="foot-brand"><svg viewBox="184 280 656 454" width="46" height="32" style="stroke:none" aria-hidden="true"><path fill="#ffce46" d="M268 280h90q31 0 49.6 24.8l31 37.2H586q46 0 46 46V592q0 46-46 46H268q-46 0-46-46V326q0-46 46-46z"/><rect x="722" y="346" width="108" height="292" rx="20" fill="#fff" transform="rotate(-12 722 638)"/><rect x="184" y="668" width="656" height="66" rx="33" fill="#fff"/></svg>Shelver</p>
+    <nav><a href="changes/">Liste des modifications</a><a href="https://github.com/dancheskus/Shelver/issues">Idées et problèmes</a></nav>
+    <p class="foot-note">Shelver est une app indépendante, sans lien avec Apple ni Microsoft.</p></div>
+</footer>
+<script>window.T = {"iphone":{"says":["Le FLAC se lit dans Musique","Le MKV s’ouvre dans TV","Le FB2 se lit dans Livres","Avec couvertures et vrais titres"]},"rename":{"name":"Nouveau nom","numbering":"Numérotation","nums":["Non","Au début","À la fin"],"before":"Avant","after":"Après","to":"Lisbonne","same":"inchangé","go":"Renommer 100 éléments","says":["Saisissez un même nom pour tous","Changez d’avis en cours de route","Cent fichiers en un clic"]},"small":{"query":["type:image"," taille:>10MB"],"copying":"Copie de 240 éléments","paused":"En pause","speed":"480 Mo/s","find":"Rechercher en ligne","song":"Titre","artist":"Artiste","album":"Album","was":"Piste 03"},"menu":{"top":["Couper","Copier","Renommer","Partager","Supprimer"],"open":"Ouvrir","tab":"Ouvrir dans un nouvel onglet","openWith":"Ouvrir avec","openIn":"Ouvrir dans ","right":"Rotation à droite","left":"Rotation à gauche","wall":"Définir comme fond d’écran","path":"Copier le chemin","compress":"Compresser en","tags":"Tags…","customize":"Personnaliser le dossier…","uninstall":"Désinstaller l’app…","properties":"Propriétés","folder":"Vacances","photo":"Phare.jpg","app":"Lecteur","note":"Idées.md","ask":"Supprimer « Lecteur » avec ses fichiers ?","parts":[["App","214 Mo"],["Réglages","1 Mo"],["Cache","1,3 Go"],["Données","86 Mo"]],"remove":"Supprimer","apps":"Application","inMenu":"Dans le menu","says":["Colorez un dossier en un clic","Remettez une photo dans le bon sens","Supprimez une app en entier","Ajoutez vos apps au menu"]},"clips":{"use":"Utiliser Shelver à la place du Finder","connectTo":"Connexion au serveur","connect":"Se connecter","play":"Lire les vidéos","pause":"Suspendre les vidéos","apps":"Applications","fromWeb":"Téléchargé depuis Internet","open":"Ouvrir","next":"Suivant","pages":["Bienvenue dans Shelver","Accès aux fichiers","Touches","Zones","Tout est prêt !"]},"film":{"about":"Une courte vidéo sur Shelver : la barre latérale se compose, un clic sur un dossier dans la barre d’adresse l’ouvre et la flèche en affiche d’autres, un film part vers l’iPhone, la fenêtre se divise en deux dossiers, des fichiers sont coupés avec ⌘X et collés dans un autre dossier, une archive RAR s’ouvre avec son mot de passe, et des bulles montrent ce qui occupe le disque.","shots":["La barre latérale à votre façon","Un film directement sur l’iPhone","Deux dossiers dans une fenêtre","Chaque dossier du chemin est un bouton","Coupez des fichiers comme du texte","Même les RAR avec mot de passe","Voyez ce qui prend de la place","Et « › » ouvre la liste des dossiers","Collez, et ils sont déplacés"],"play":"Lire la vidéo","pause":"Suspendre la vidéo","desktop":"Bureau","downloads":"Téléchargements","documents":"Documents","movies":"Vidéos","trash":"Corbeille","favorites":"Favoris","places":"Emplacements","mac":"Ce Mac","disk":"Disque NTFS","server":"Serveur","storage":"41 Go disponibles sur 128 Go","tabs":["Général","Fichiers","Photos","Multimédia"],"clips":["Lisbonne.mov","Premiers pas.mov"],"zones":["Travail","Photos et vidéos","Téléchargements"],"users":"Utilisateurs","rar":"Photos","extract":["Extraire","Extraire vers « {n} »","Extraire vers…"],"ask":"Saisissez le mot de passe de « {n} »","locked":"L’archive est protégée par un mot de passe.","cancel":"Annuler","open":"Ouvrir","space":"Analyse de l’espace — Macintosh HD","apps":"Applications","other":"Autres","none":"Rien n’est sélectionné","picked":"Sélection : 1 · {s}","review":"Vérifier et supprimer…"},"gb":"Go","mb":"Mo","kb":"Ko","dec":",","version":"Version {v}, {s}","files":["Travail","Lisbonne","Musique","Anniversaire.mov","Écran.mov","Soleil.jpg","Montagnes.png","Chat.jpg","Plage.heic","Contrat.pdf","Billet.pdf","Budget.xlsx","Notes.txt","Rapport.docx","Photos.zip","Polices.7z","Démo.mp3","Copie.iso"],"media":{"apps":["Musique","TV","Livres"],"items":[["03 - Paper Boats.flac","Paper Boats","The Lanterns","Le FLAC devient de l’Apple Lossless : le son est le même, et Musique le lit."],["Harbour","Harbour","Album, 9 morceaux","Un dossier de morceaux part comme un seul album. Vous pouvez corriger le titre et la couverture à l’avance."],["Metropolis.1927.1080p.mkv","Metropolis","1927, drame","Le MKV devient une vidéo que TV peut ouvrir, avec ses pistes audio et ses sous-titres texte."],["Harbour.Lights.S01E02.mkv","Harbour Lights","Saison 1, épisode 2","S01E02 dans le nom suffit : l’épisode rejoint sa série."],["kashtanka.fb2","Kachtanka","Anton Tchekhov","FB2, MOBI, DOCX et TXT deviennent de l’EPUB, que Livres sait lire."],["L’Île au trésor","L’Île au trésor","Livre audio","Un dossier de MP3 devient un seul livre audio avec chapitres."]]}}; T.lang = 'fr'</script>
+<script src="../langs.js?0e196f3b"></script>
+<script src="../film.js?0e196f3b"></script>
+<script src="../clips.js?0e196f3b"></script>
+<script src="../app.js?0e196f3b"></script>
+</body>
+</html>
